@@ -2,6 +2,22 @@ import type { Publication, PubType } from '../types';
 
 export const PUBS: Publication[] = [
   {
+    id: 'c4', type: 'Conference', year: '2027',
+    title: 'SCAPE: Condition-Checked Story Graphs for Interactive Video World Models',
+    authors: 'Chanyeong Lim*, Sumin Lee*, Eunji Lee*, Hyuk-Jae Lee, Nam-Joon Kim†',
+    venue: 'IEEE ICCE 2027 · Oral presentation',
+    note: 'Co-first author · Equal contribution',
+    href: 'https://arxiv.org/abs/2611.40523',
+  },
+  {
+    id: 'c3', type: 'Conference', year: '2026',
+    title: 'From Complete Scanpaths to Finding-Level Gaze Targets in Chest Radiography: Structured Cues and Learned Reweighting',
+    authors: 'Sumin Lee*, Hyunsu Go*, Subeen Lee, Kyeonghun Kim, Nam-Joon Kim†',
+    venue: 'IEEE MedAI 2026 · Oral presentation',
+    note: 'First author · Equal contribution',
+    href: 'https://arxiv.org/abs/2611.40582',
+  },
+  {
     id: 'c2', type: 'Conference', year: '2026',
     title: '3D Tactile Display for Non-visual Color Perception',
     authors: 'Sumin Lee*, Yehyeon Park*',
