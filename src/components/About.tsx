@@ -14,7 +14,7 @@ const NEWS = [
   { date: 'Jul 2026', text: <>Joined <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a>, advised by Prof. Juho Kim.</> },
   { date: 'May 2026', text: 'Opened my personal website!' },
   { date: 'May 2026', text: 'Selected for SNU’s Undergraduate Research Grant (Independent Research).' },
-  { date: 'Feb 2026', text: 'Joined the SNU IMSI Lab, advised by Prof. Nam-joon Kim.' },
+  { date: 'Feb 2026', text: 'Joined the SNU IMSI Lab, advised by Profs. Hyukjae Lee and Nam-Joon Kim.' },
   { date: 'Jan 2026', text: 'Presented a poster at HCI Korea 2026.' },
 ];
 
