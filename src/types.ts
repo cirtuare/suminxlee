@@ -1,5 +1,5 @@
 export type Tab = 'about' | 'publications' | 'projects';
-export type PubType = 'Conference' | 'Preprint';
+export type PubType = 'Conference' | 'Poster' | 'Preprint';
 export type TagName = 'HCI' | 'Civil Eng' | 'Design' | 'iOS' | 'Medical' | 'ML' | 'Dev';
 
 export interface Publication {

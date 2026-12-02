@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PUBS, PUB_TYPE_STYLE } from '../data/publications';
 import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
-import Eyebrow from './Eyebrow';
 import type { Publication } from '../types';
 
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
@@ -93,9 +92,18 @@ export default function Publications() {
         <div style={{ marginBottom: '2.5rem' }}>
           <h1 style={{ fontFamily: 'var(--font)', fontWeight: 500, fontSize: 'clamp(1.1rem,2vw,1.6rem)', letterSpacing: '-0.04em', color: 'rgba(40,8,14,0.72)', lineHeight: 1, margin: 0 }}>Publications</h1>
         </div>
-        {PUBS.map((p, i) => (
-          <PubRow key={p.id} p={p} isLast={i === PUBS.length - 1} />
-        ))}
+        {['Full Papers', 'Posters, Preprints'].map((group, index) => {
+          const pubs = PUBS.filter(p => (p.type === 'Conference') === (index === 0));
+          return (
+            <section key={group} aria-labelledby={`pub-group-${index}`} style={{ marginBottom: '2rem' }}>
+              <h2 id={`pub-group-${index}`} style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--dim)', margin: 0 }}>{group}</h2>
+              {pubs.map((p, i) => (
+                <PubRow key={p.id} p={p} isLast={i === pubs.length - 1} />
+              ))}
+            </section>
+          );
+        })}
+        <p style={{ fontFamily: 'var(--font)', fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 }}>* Equal contribution; † Corresponding author.</p>
       </div>
     </div>
   );

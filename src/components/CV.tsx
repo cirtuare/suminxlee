@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useFade } from '../hooks/useFade';
 import { withBase } from '../utils/withBase';
 import Eyebrow from './Eyebrow';
+import { PUBS } from '../data/publications';
 
 const SECTIONS = [
   { id: 'cv-education',  label: 'Education' },
@@ -231,30 +232,11 @@ export default function CV() {
 
           <CVSection id="cv-pubs" title="Publications">
             <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.62rem', color: 'var(--dim)', padding: '0.7rem 0 0.1rem', lineHeight: 1.6 }}>
-              C: conference &nbsp;·&nbsp; P: preprint &nbsp;·&nbsp; *: equal contribution &nbsp;·&nbsp; †: corresponding author
+              C: full paper &nbsp;·&nbsp; P: poster / preprint &nbsp;·&nbsp; *: equal contribution &nbsp;·&nbsp; †: corresponding author
             </div>
-            {[
-              {
-                badge: 'C',
-                title: '3D Tactile Display for Non-visual Color Perception',
-                authors: 'Sumin Lee*†, Yehyeon Park*',
-                venue: 'Proceedings of HCI Korea 2026',
-              },
-              {
-                badge: 'P',
-                title: 'MATHENA: Mamba-based Architectural Tooth Hierarchical Estimator and Holistic Evaluation Network for Anatomy',
-                authors: 'Kyeonghun Kim, Jaehyung Park, Youngung Han, Anna Jung, Seongbin Park, Sumin Lee, Jiwon Yang, Jiyoon Han, Subeen Lee, Junsu Lim, Hyunsu Go, Eunseob Choi, Hyeonseok Jung, Soo Yong Kim, Woo Kyoung Jeong, Won Jae Lee, Pa Hong, Hyuk-Jae Lee, Ken Ying-Kai Liao, Nam-Joon Kim†',
-                venue: 'Under review',
-              },
-              {
-                badge: 'C',
-                title: 'Memory and Spatial Patterns in Long-Term Time Series of River Discharge and Water Quality Parameters Using Fractal Theory',
-                authors: 'Eunpyo Lee, Jungsoo Woo, Sumin Lee, Soyun Ihn, Soohyun Yang†',
-                venue: 'KSCE 2024 Convention',
-              },
-            ].map((pub, i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '24px 1fr', gap: '0.75rem', padding: '1.1rem 0', borderBottom: '1px solid rgba(40,8,14,0.06)', alignItems: 'start' }}>
-                <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.06em', color: 'var(--pink)', paddingTop: '0.2rem' }}>{pub.badge}</div>
+            {PUBS.map(pub => (
+              <div key={pub.id} style={{ display: 'grid', gridTemplateColumns: '32px 1fr', gap: '0.75rem', padding: '1.1rem 0', borderBottom: '1px solid rgba(40,8,14,0.06)', alignItems: 'start' }}>
+                <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.06em', color: 'var(--pink)', paddingTop: '0.2rem' }}>{pub.id.toUpperCase()}</div>
                 <div>
                   <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.8rem', color: 'var(--text)', lineHeight: 1.4, marginBottom: '0.28rem' }}>{pub.title}</div>
                   <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.71rem', color: 'var(--muted)', marginBottom: '0.18rem' }}><Authors text={pub.authors} /></div>
