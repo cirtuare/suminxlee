@@ -133,7 +133,7 @@ canvas { display: block; }
   .nav-spacer { display: none !important; }
   .about-grid { grid-template-columns: 1fr !important; height: auto !important; overflow: visible !important; }
   .about-photo { min-height: 200px !important; max-height: 220px !important; }
-  .pub-grid { grid-template-columns: 40px 1fr !important; }
+  .pub-grid { grid-template-columns: 96px minmax(0, 1fr) !important; }
   .pub-year { display: none !important; }
   .filter-row { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap !important; padding-bottom: 0.25rem; }
   .filter-row::-webkit-scrollbar { display: none; }
@@ -144,5 +144,5 @@ canvas { display: block; }
 }
 
 @media (max-width: 480px) {
-  .pub-grid { grid-template-columns: 36px 1fr !important; }
+  .pub-grid { grid-template-columns: 76px minmax(0, 1fr) !important; }
 }

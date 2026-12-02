@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PUBS, PUB_TYPE_STYLE } from '../data/publications';
 import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
+import { withBase } from '../utils/withBase';
 import type { Publication } from '../types';
 
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
@@ -16,8 +17,8 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '52px 1fr 52px',
-        gap: '1.75rem',
+        gridTemplateColumns: '160px minmax(0, 1fr) 52px',
+        gap: mobile ? '1rem' : '1.75rem',
         padding: '1.85rem 0.75rem',
         alignItems: 'start',
         marginLeft: '-0.75rem',
@@ -26,6 +27,9 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', paddingTop: '0.05rem' }}>
+        {p.thumbnail && (
+          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" height="240" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'contain', background: '#fff', border: '1px solid var(--ghost)', borderRadius: '0.35rem', padding: '0.25rem', marginBottom: '0.35rem' }} />
+        )}
         <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.62rem', color: 'var(--dim)', letterSpacing: '0.08em' }}>{p.id.toUpperCase()}</div>
         <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: PUB_TYPE_STYLE[p.type].text, width: 'fit-content' }}>{p.type}</div>
         {mobile && clickable && (
