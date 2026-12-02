@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PUBS } from '../data/publications';
 import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
-import { withBase } from '../utils/withBase';
 import type { Publication } from '../types';
 
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
@@ -17,7 +16,7 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: '160px minmax(0, 1fr) 52px',
+        gridTemplateColumns: 'minmax(0, 1fr) 52px',
         gap: mobile ? '1rem' : '1.75rem',
         padding: '1.85rem 0.75rem',
         alignItems: 'start',
@@ -26,27 +25,6 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
         cursor: clickable ? 'pointer' : 'default',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', paddingTop: '0.05rem' }}>
-        {p.thumbnail && (
-          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" height="240" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover', objectPosition: p.thumbnailPosition ?? 'center' }} />
-        )}
-        {mobile && clickable && (
-          <div style={{
-            width: 22, height: 22, marginTop: '0.25rem',
-            borderRadius: '50%',
-            border: `1.5px solid ${hovered ? 'rgba(240,80,110,0.6)' : 'rgba(240,80,110,0.25)'}`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            transform: hovered ? 'scale(1.25)' : 'scale(1)',
-            transition: 'transform 0.22s cubic-bezier(0.34,1.56,0.64,1), border-color 0.22s ease',
-            color: hovered ? 'var(--pink)' : 'rgba(240,80,110,0.45)',
-            flexShrink: 0,
-          }}>
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-              <path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-        )}
-      </div>
       <div>
         <div style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)', lineHeight: 1.45, marginBottom: '0.38rem' }}>{p.title}</div>
         <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.72rem', color: 'var(--muted)', lineHeight: 1.5, marginBottom: '0.45rem' }}>{p.authors}</div>
@@ -57,7 +35,7 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', paddingTop: '0.05rem' }}>
         <span className="pub-year" style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.66rem', color: 'var(--dim)' }}>{p.year}</span>
-        {!mobile && clickable && (
+        {clickable && (
           <div style={{
             width: 22, height: 22,
             borderRadius: '50%',

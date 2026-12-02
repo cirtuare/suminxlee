@@ -11,8 +11,6 @@ export interface Publication {
   venue: string;
   note: string;
   acknowledgment?: string;
-  thumbnail?: string;
-  thumbnailPosition?: string;
   href?: string;
 }
 

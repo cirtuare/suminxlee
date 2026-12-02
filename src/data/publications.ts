@@ -3,7 +3,6 @@ import type { Publication } from '../types';
 export const PUBS: Publication[] = [
   {
     id: 'c.3', type: 'Conference', year: '2027',
-    thumbnail: '/publications/scape-fig2.webp',
     title: 'SCAPE: Condition-Checked Story Graphs for Interactive Video World Models',
     authors: 'Chanyeong Lim*, Sumin Lee*, Eunji Lee*, Hyuk-Jae Lee, Nam-Joon Kim†',
     venue: 'IEEE ICCE 2027',
@@ -13,7 +12,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'c.2', type: 'Conference', year: '2027',
-    thumbnail: '/publications/gaze-goal-fig1.webp',
     title: 'Gaze-Only Reading-Goal Classification via Knowledge Distillation From a Word-Aligned Teacher',
     authors: 'Hyunsu Go, Sumin Lee, Eunsu Go, Jinyong Jun, Minjeong Kim, Kyeonghun Kim, Hyuk-Jae Lee, Nam-Joon Kim†',
     venue: 'IEEE ICCE 2027',
@@ -23,8 +21,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'c.1', type: 'Conference', year: '2026',
-    thumbnail: '/publications/gaze-targets-fig1.webp',
-    thumbnailPosition: 'right',
     title: 'From Complete Scanpaths to Finding-Level Gaze Targets in Chest Radiography: Structured Cues and Learned Reweighting',
     authors: 'Sumin Lee*, Hyunsu Go*, Subeen Lee, Kyeonghun Kim, Nam-Joon Kim†',
     venue: 'IEEE MedAI 2026',
@@ -34,7 +30,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'p.4', type: 'Poster', year: '2026',
-    thumbnail: '/publications/riet-fig1.webp',
     title: 'Paired Evaluation of Reader- and Question-Level Response Information for Eye-Tracking-Based Reading-Comprehension Prediction',
     authors: 'Hyunsu Go*, Sumin Lee*, Kyeonghun Kim, Subeen Lee, Eunseob Choi, Ken Ying-Kai Liao, Nam-Joon Kim†',
     venue: 'IEEE ICCE-ASIA 2026',
@@ -43,7 +38,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'p.3', type: 'Poster', year: '2026',
-    thumbnail: '/publications/color3d-fig9.webp',
     title: '3D Tactile Display for Non-visual Color Perception',
     authors: 'Sumin Lee*†, Yehyeon Park*',
     venue: 'Proceedings of HCI Korea 2026',
@@ -52,7 +46,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'p.2', type: 'Preprint', year: '2025',
-    thumbnail: '/publications/mathena-fig2.webp',
     title: 'MATHENA: Mamba-based Architectural Tooth Hierarchical Estimator and Holistic Evaluation Network for Anatomy',
     authors: 'K. Kim, J. Park, Y. Han, A. Jung, S. Park, S. Lee, …, N.-J. Kim†',
     venue: 'Under review',
@@ -61,8 +54,6 @@ export const PUBS: Publication[] = [
   },
   {
     id: 'p.1', type: 'Poster', year: '2024',
-    thumbnail: '/publications/fractal-fig1.webp',
-    thumbnailPosition: 'left',
     title: 'Memory and Spatial Patterns in Long-Term Time Series of River Discharge and Water Quality Parameters Using Fractal Theory',
     authors: 'Eunpyo Lee, Jungsoo Woo, Sumin Lee, Soyun Ihn, Soohyun Yang†',
     venue: 'KSCE 2024 Convention',
