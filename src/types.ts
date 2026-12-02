@@ -10,6 +10,7 @@ export interface Publication {
   authors: string;
   venue: string;
   note: string;
+  acknowledgment?: string;
   href?: string;
 }
 

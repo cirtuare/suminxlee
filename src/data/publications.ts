@@ -6,6 +6,7 @@ export const PUBS: Publication[] = [
     title: 'SCAPE: Condition-Checked Story Graphs for Interactive Video World Models',
     authors: 'Chanyeong Lim*, Sumin Lee*, Eunji Lee*, Hyuk-Jae Lee, Nam-Joon Kim†',
     venue: 'IEEE ICCE 2027',
+    acknowledgment: 'Work conducted as part of AI·SW Maestro',
     note: 'Co-first author · Equal contribution',
     href: 'https://arxiv.org/abs/2611.40523',
   },
@@ -14,6 +15,7 @@ export const PUBS: Publication[] = [
     title: 'Gaze-Only Reading-Goal Classification via Knowledge Distillation From a Word-Aligned Teacher',
     authors: 'Hyunsu Go, Sumin Lee, Eunsu Go, Jinyong Jun, Minjeong Kim, Kyeonghun Kim, Hyuk-Jae Lee, Nam-Joon Kim†',
     venue: 'IEEE ICCE 2027',
+    acknowledgment: 'Supported by SNU’s Undergraduate Research Grant (Independent Research)',
     note: 'Co-author',
   },
   {
@@ -21,6 +23,7 @@ export const PUBS: Publication[] = [
     title: 'From Complete Scanpaths to Finding-Level Gaze Targets in Chest Radiography: Structured Cues and Learned Reweighting',
     authors: 'Sumin Lee*, Hyunsu Go*, Subeen Lee, Kyeonghun Kim, Nam-Joon Kim†',
     venue: 'IEEE MedAI 2026',
+    acknowledgment: 'Supported by SNU’s Undergraduate Research Grant (Independent Research)',
     note: 'First author · Equal contribution',
     href: 'https://arxiv.org/abs/2611.40582',
   },
@@ -29,6 +32,7 @@ export const PUBS: Publication[] = [
     title: 'Paired Evaluation of Reader- and Question-Level Response Information for Eye-Tracking-Based Reading-Comprehension Prediction',
     authors: 'Hyunsu Go*, Sumin Lee*, Kyeonghun Kim, Subeen Lee, Eunseob Choi, Ken Ying-Kai Liao, Nam-Joon Kim†',
     venue: 'IEEE ICCE-ASIA 2026',
+    acknowledgment: 'Supported by SNU’s Undergraduate Research Grant (Independent Research)',
     note: 'Co-first author · Equal contribution',
   },
   {

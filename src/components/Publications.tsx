@@ -49,6 +49,9 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
         <div style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)', lineHeight: 1.45, marginBottom: '0.38rem' }}>{p.title}</div>
         <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.72rem', color: 'var(--muted)', lineHeight: 1.5, marginBottom: '0.45rem' }}>{p.authors}</div>
         <span style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '0.68rem', color: 'var(--pink)' }}>{p.venue}</span>
+        {p.acknowledgment && (
+          <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontStyle: 'italic', fontSize: '0.65rem', color: 'rgba(40,8,14,0.6)', lineHeight: 1.5, marginTop: '0.3rem' }}>{p.acknowledgment}</div>
+        )}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', paddingTop: '0.05rem' }}>
         <span className="pub-year" style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.66rem', color: 'var(--dim)' }}>{p.year}</span>
