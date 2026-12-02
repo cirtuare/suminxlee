@@ -210,7 +210,7 @@ export default function CV() {
                   <div style={T.italic}>B.S. in Civil, Urban &amp; Environmental Engineering, B.A. in Information Science and Culture</div>
                 </>
               }
-              right="2023 – 2027 (Expected)"
+              right="2023 – 2028 (Expected)"
             />
           </CVSection>
 
