@@ -1,4 +1,4 @@
-import type { Publication, PubType } from '../types';
+import type { Publication } from '../types';
 
 export const PUBS: Publication[] = [
   {
@@ -68,9 +68,3 @@ export const PUBS: Publication[] = [
     href: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12088233',
   },
 ];
-
-export const PUB_TYPE_STYLE: Record<PubType, { text: string }> = {
-  Conference: { text: 'var(--pink)' },
-  Poster:     { text: 'var(--peach)' },
-  Preprint:   { text: 'var(--peach)' },
-};

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PUBS, PUB_TYPE_STYLE } from '../data/publications';
+import { PUBS } from '../data/publications';
 import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { withBase } from '../utils/withBase';
@@ -28,10 +28,8 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', paddingTop: '0.05rem' }}>
         {p.thumbnail && (
-          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" height="240" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'contain', background: '#fff', border: '1px solid var(--ghost)', borderRadius: '0.35rem', padding: '0.25rem', marginBottom: '0.35rem' }} />
+          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" style={{ display: 'block', width: '100%', height: 'auto', maxHeight: mobile ? 90 : 140, objectFit: 'contain' }} />
         )}
-        <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.62rem', color: 'var(--dim)', letterSpacing: '0.08em' }}>{p.id.toUpperCase()}</div>
-        <div style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: PUB_TYPE_STYLE[p.type].text, width: 'fit-content' }}>{p.type}</div>
         {mobile && clickable && (
           <div style={{
             width: 22, height: 22, marginTop: '0.25rem',
