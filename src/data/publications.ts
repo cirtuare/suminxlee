@@ -24,6 +24,7 @@ export const PUBS: Publication[] = [
   {
     id: 'c.1', type: 'Conference', year: '2026',
     thumbnail: '/publications/gaze-targets-fig1.webp',
+    thumbnailPosition: 'right',
     title: 'From Complete Scanpaths to Finding-Level Gaze Targets in Chest Radiography: Structured Cues and Learned Reweighting',
     authors: 'Sumin Lee*, Hyunsu Go*, Subeen Lee, Kyeonghun Kim, Nam-Joon Kim†',
     venue: 'IEEE MedAI 2026',
@@ -61,6 +62,7 @@ export const PUBS: Publication[] = [
   {
     id: 'p.1', type: 'Poster', year: '2024',
     thumbnail: '/publications/fractal-fig1.webp',
+    thumbnailPosition: 'left',
     title: 'Memory and Spatial Patterns in Long-Term Time Series of River Discharge and Water Quality Parameters Using Fractal Theory',
     authors: 'Eunpyo Lee, Jungsoo Woo, Sumin Lee, Soyun Ihn, Soohyun Yang†',
     venue: 'KSCE 2024 Convention',

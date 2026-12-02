@@ -28,7 +28,7 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', paddingTop: '0.05rem' }}>
         {p.thumbnail && (
-          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" style={{ display: 'block', width: '100%', height: 'auto', maxHeight: mobile ? 90 : 140, objectFit: 'contain' }} />
+          <img src={withBase(p.thumbnail)} alt={`Representative figure from ${p.title}`} loading="lazy" width="320" height="240" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '4 / 3', objectFit: 'cover', objectPosition: p.thumbnailPosition ?? 'center' }} />
         )}
         {mobile && clickable && (
           <div style={{
