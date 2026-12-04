@@ -10,8 +10,10 @@ const SOCIAL = [
   { Icon: DocumentIcon, href: withBase('/cv/Sumin-Lee-Resume.pdf'),   label: 'Curriculum vitae (PDF)' },
 ];
 
+const KIXLAB = <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a>;
+
 const NEWS = [
-  { date: 'Jul 2026', text: <>Joined <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a> @ KAIST, advised by Prof. Juho Kim.</> },
+  { date: 'Jul 2026', text: <>Joined {KIXLAB} @ KAIST, advised by Prof. Juho Kim.</> },
   { date: 'May 2026', text: 'Opened my personal website!' },
   { date: 'May 2026', text: 'Selected for SNU’s Undergraduate Research Grant (Independent Research).' },
   { date: 'Feb 2026', text: <>Joined <a href="https://capp.snu.ac.kr/imsi/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>IMSI Lab</a> @ SNU, advised by Profs. Hyukjae Lee and Nam-Joon Kim.</> },
@@ -71,6 +73,7 @@ export default function About() {
                 Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
                 <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
                 <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
+                {' '}I’m currently working on video interfaces at {KIXLAB}, advised by Prof. Juho Kim.
               </p>
               <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
                 My research interests lie in{' '}
@@ -110,6 +113,7 @@ export default function About() {
                   Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
                   <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
                   <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
+                  {' '}I’m currently working on video interfaces at {KIXLAB}, advised by Prof. Juho Kim.
                 </p>
                 <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
                   My research interests lie in{' '}
