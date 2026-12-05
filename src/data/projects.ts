@@ -16,6 +16,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'CampusRest',
+    category: 'academic',
     subtitle: 'Agent-Based Campus Rest Simulation',
     href: '/projects/campusrest/',
     period: '2026',
@@ -29,6 +30,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'AllClear',
+    category: 'side',
     subtitle: 'SNU Club Discovery App',
     period: 'Sep 2025 – Present',
     role: 'Mobile Developer (React Native)',
@@ -64,6 +66,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'Siksha',
+    category: 'side',
     subtitle: 'SNU Dining Information App',
     period: 'Mar 2024 – Present',
     role: 'iOS Developer',
@@ -105,6 +108,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'MATHENA',
+    category: 'academic',
     subtitle: 'Mamba-based Dental Anatomy Hierarchical Estimator',
     period: '2026',
     role: 'Co-author',
@@ -138,6 +142,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'Color 3D',
+    category: 'academic',
     subtitle: '3D Tactile Color Display for Visual Accessibility',
     period: 'Jul 2025 – Dec 2025',
     role: 'Project Lead · Full-Stack Software Developer',
@@ -179,6 +184,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'Acon',
+    category: 'side',
     subtitle: 'Search-free Restaurant Discovery Map',
     period: 'Jan 2025 – Oct 2025',
     role: 'iOS Lead Developer',
@@ -224,6 +230,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'Dateroad',
+    category: 'side',
     subtitle: 'Date Course Sharing App',
     period: 'Jul 2024 – Mar 2025',
     role: 'iOS Developer',
@@ -264,6 +271,7 @@ export const PROJECTS: Project[] = [
 
   {
     title: 'River Memory',
+    category: 'academic',
     subtitle: 'Memory and Spatial Patterns in Long-Term River Discharge and Water Quality Using Fractal Theory',
     period: 'Mar 2024 – Nov 2024',
     role: 'Co-Author',
