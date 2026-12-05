@@ -83,6 +83,9 @@ export default function About() {
                 {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
               </p>
               <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
+                I’m currently working on video interfaces at KIXLAB, advised by Prof. Juho Kim.
+              </p>
+              <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
                 On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
               </p>
             </div>
@@ -121,6 +124,9 @@ export default function About() {
                   {' '}and{' '}
                   <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI)</span>.
                   {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
+                </p>
+                <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
+                  I’m currently working on video interfaces at KIXLAB, advised by Prof. Juho Kim.
                 </p>
                 <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
                   On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
