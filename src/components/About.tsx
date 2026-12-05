@@ -27,7 +27,7 @@ const MASK = 'radial-gradient(ellipse 95% 95% at 50% 42%, black 72%, transparent
 function ResearchTags() {
   return (
     <ul className="research-tags" aria-label="Research interests" role="list">
-      {['Human-AI Interaction', 'Creativity Support Tools', 'Multimodal Interaction', 'Vision-based Interaction'].map(interest => (
+      {['Human-AI Interaction', 'Creativity Support Tools', 'Multimodal Interaction', 'Computer Vision'].map(interest => (
         <li key={interest}>{interest}</li>
       ))}
     </ul>
@@ -121,8 +121,9 @@ export default function About({ children }: { children?: ReactNode }) {
           }}>Sumin Lee</h1>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
             <p className="research-intro">
-              My main interest is <strong>human-AI interaction</strong>. I want to design tools that help people communicate and collaborate with generative AI.
-              {' '}I also enjoy designing new interaction techniques and building <strong>creativity support tools</strong>. I’m drawn to visual and multimodal interfaces that give people more ways to express what they mean on devices they already use.
+              My research centers on <strong>human-AI interaction</strong>, particularly how people communicate and collaborate with generative AI.
+              {' '}I’m especially drawn to <strong>creativity support tools</strong> and enjoy turning new interaction techniques into working prototypes.
+              {' '}What appeals to me about visual and multimodal interfaces is the range of things people can express with devices they already use.
             </p>
             <ResearchTags />
           </div>
