@@ -11,9 +11,10 @@ const SOCIAL = [
 ];
 
 const KIXLAB = <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a>;
+const JUHO_KIM = <a href="https://juhokim.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>Juho Kim</a>;
 
 const NEWS = [
-  { date: 'Jul 2026', text: <>Joined {KIXLAB} @ KAIST, advised by Prof. Juho Kim.</> },
+  { date: 'Jul 2026', text: <>Joined {KIXLAB} @ KAIST, advised by Prof. {JUHO_KIM}.</> },
   { date: 'May 2026', text: 'Opened my personal website!' },
   { date: 'May 2026', text: 'Selected for SNU’s Undergraduate Research Grant (Independent Research).' },
   { date: 'Apr 2026', text: 'Selected for AI·SW Maestro.' },
@@ -83,7 +84,7 @@ export default function About() {
                 {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
               </p>
               <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                I’m currently working on video interfaces at {KIXLAB}, advised by Prof. Juho Kim.{' '}
+                I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.{' '}
                 On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
               </p>
             </div>
@@ -123,7 +124,7 @@ export default function About() {
                   {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
                 </p>
                 <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                  I’m currently working on video interfaces at {KIXLAB}, advised by Prof. Juho Kim.{' '}
+                  I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.{' '}
                   On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
                 </p>
               </div>
