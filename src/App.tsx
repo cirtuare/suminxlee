@@ -64,8 +64,11 @@ function HomePage() {
 
   return (
     <Layout tab={activeTab} setTab={setTab}>
-      <section id="about" className="portfolio-section" aria-label="About"><About /></section>
-      <section id="publications" className="portfolio-section" aria-label="Publications"><Publications /></section>
+      <section id="about" className="portfolio-section" aria-label="About">
+        <About>
+          <section id="publications" className="portfolio-section" aria-label="Publications"><Publications /></section>
+        </About>
+      </section>
     </Layout>
   );
 }

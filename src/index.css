@@ -114,10 +114,14 @@ canvas { display: block; }
 .page-pad { padding: 4rem 2.5rem 6rem; }
 .portfolio-section { scroll-margin-top: 5rem; }
 .news-list { overflow-y: auto; max-height: 10rem; overscroll-behavior-y: contain; padding-right: 0.5rem; scrollbar-width: thin; scrollbar-color: rgba(240,80,110,0.25) transparent; }
-.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+
+@media (max-width: 1023px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 768px) {
-  .projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+  .projects-grid { grid-template-columns: 1fr; }
   .nav-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 0 0.25rem; }
   .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-spacer { display: none !important; }

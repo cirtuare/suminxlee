@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { MailIcon, GithubIcon, LinkedinIcon, DocumentIcon } from '../icons';
 import { useIsMobile } from '../hooks/useIsMobile';
 import Eyebrow from './Eyebrow';
@@ -36,9 +36,8 @@ function ProfileLinks() {
   );
 }
 
-export default function About() {
-  const mobile = useIsMobile();
-  const px = mobile ? '1.25rem' : '2.5rem';
+export default function About({ children }: { children?: ReactNode }) {
+  const mobile = useIsMobile(900);
   const newsRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -55,117 +54,73 @@ export default function About() {
   }, []);
 
   return (
-    <div className="page-enter" style={{ position: 'relative' }}>
-
+    <div className="page-enter" style={{ position: 'relative', zIndex: 1 }}>
       <div style={{
-        position: 'relative', zIndex: 1,
-        padding: mobile ? `2.5rem 1.5rem 1.5rem` : `3rem 2.5rem 2rem`,
-        display: 'flex', flexDirection: 'column', gap: '2.5rem',
+        display: mobile ? 'flex' : 'grid',
+        flexDirection: 'column',
+        gridTemplateColumns: '260px minmax(0, 1fr)',
+        alignItems: 'start',
+        gap: mobile ? '2rem' : '2.5rem',
+        padding: mobile ? '2.5rem 1.5rem 2rem' : '3rem 2.5rem 3rem',
       }}>
-
-        {mobile ? (
-          /* ── Mobile: Name → Photo + Links (centered) → Bio ── */
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+        <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', gap: '2rem', minWidth: 0 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', order: 0 }}>
             <h1 style={{
-              fontFamily: 'var(--font)', fontWeight: 700,
-              fontSize: 'clamp(2.4rem,10vw,3rem)',
+              fontFamily: 'var(--font)', fontWeight: mobile ? 700 : 600,
+              fontSize: mobile ? 'clamp(2.4rem,10vw,3rem)' : '2.75rem',
               lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0,
             }}>
               Sumin Lee
             </h1>
-
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
               <div className="profile-photo" style={{
-                width: '62%', maxWidth: 210, aspectRatio: '4/5',
+                width: mobile ? '62%' : '100%', maxWidth: 210, aspectRatio: '4/5',
                 WebkitMaskImage: MASK, maskImage: MASK,
               }}>
                 <img src={withBase('/img/prof-pic-crop.jpg')} alt="Sumin Lee" />
               </div>
               <ProfileLinks />
             </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
-                <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
-                <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
-              </p>
-              <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                My research interests lie in{' '}
-                <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
-                {' '}and{' '}
-                <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI)</span>.
-                {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
-              </p>
-              <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.{' '}
-                On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
-              </p>
-            </div>
           </div>
-        ) : (
-          /* ── Desktop: Photo + Links left | Name + Bio right ── */
-          <div style={{ display: 'flex', flexDirection: 'row', gap: '2.5rem', alignItems: 'flex-start' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', flexShrink: 0, width: 170 }}>
-              <div className="profile-photo" style={{
-                width: '100%', aspectRatio: '4/5',
-                WebkitMaskImage: MASK, maskImage: MASK,
-              }}>
-                <img src={withBase('/img/prof-pic-crop.jpg')} alt="Sumin Lee" />
-              </div>
-              <ProfileLinks />
-            </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <h1 style={{
-                fontFamily: 'var(--font)', fontWeight: 600,
-                fontSize: 'clamp(2.5rem,4vw,3.5rem)',
-                lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0,
-              }}>
-                Sumin Lee
-              </h1>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-                <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                  Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
-                  <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
-                  <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
-                </p>
-                <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                  My research interests lie in{' '}
-                  <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
-                  {' '}and{' '}
-                  <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI)</span>.
-                  {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
-                </p>
-                <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.90625rem', color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>
-                  I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.{' '}
-                  On the side, I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.
-                </p>
-              </div>
+          <div style={{ minWidth: 0, width: '100%', order: 2 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+              <Eyebrow style={{ fontWeight: 600, fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'none' }}>News</Eyebrow>
+              <div style={{ flex: 1, height: 1, background: 'rgba(40,8,14,0.08)' }} />
             </div>
-          </div>
-        )}
-
-        {/* ── News ── */}
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-            <Eyebrow style={{ fontWeight: 600, fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'none' }}>News</Eyebrow>
-            <div style={{ flex: 1, height: 1, background: 'rgba(40,8,14,0.08)' }} />
-          </div>
-          <div ref={newsRef} className="news-list" role="region" aria-label="News" tabIndex={0}>
-            {NEWS.map(({ date, text }, i) => (
-              <div key={`${date}-${text}`} style={{
-                display: 'flex', gap: '1rem', alignItems: 'baseline',
-                padding: '0.5rem 0',
-                borderBottom: i < NEWS.length - 1 ? '1px solid rgba(40,8,14,0.06)' : 'none',
-              }}>
-                <span style={{ fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.6rem', color: 'var(--pink)', whiteSpace: 'nowrap', letterSpacing: '0.04em', minWidth: 54 }}>{date}</span>
-                <span style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.5 }}>{text}</span>
-              </div>
-            ))}
+            <div ref={newsRef} className="news-list" role="region" aria-label="News" tabIndex={0}>
+              {NEWS.map(({ date, text }, i) => (
+                <div key={`${date}-${text}`} style={{
+                  display: mobile ? 'flex' : 'block', gap: '1rem', alignItems: 'baseline',
+                  padding: '0.65rem 0',
+                  borderBottom: i < NEWS.length - 1 ? '1px solid rgba(40,8,14,0.06)' : 'none',
+                }}>
+                  <span style={{ display: 'block', fontFamily: 'var(--font)', fontWeight: 700, fontSize: '0.65rem', color: 'var(--pink)', whiteSpace: 'nowrap', letterSpacing: '0.04em', minWidth: 54, marginBottom: mobile ? 0 : '0.3rem' }}>{date}</span>
+                  <span style={{ display: 'block', minWidth: 0, fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.76rem', color: 'var(--muted)', lineHeight: 1.55 }}>{text}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
+        <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', gap: '2.25rem', minWidth: 0 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 1, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
+            <p style={{ margin: 0 }}>
+              Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
+              <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
+              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
+              {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
+            </p>
+            <p style={{ margin: 0 }}>
+              My research interests lie in{' '}
+              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
+              {' '}and{' '}
+              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI)</span>.
+              {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
+            </p>
+          </div>
+          {children && <div style={{ minWidth: 0, width: '100%', order: 3 }}>{children}</div>}
+        </div>
       </div>
     </div>
   );

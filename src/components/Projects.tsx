@@ -30,15 +30,15 @@ export default function Projects({ selected, onOpen, onClose }: Props) {
       </div>
       {[
         { category: 'academic', title: 'Academic Projects' },
-        { category: 'side', title: 'Side Projects' },
+        { category: 'side', title: 'Apps' },
       ].map(({ category, title }) => {
         const projects = sorted.filter(p => p.category === category);
         if (!projects.length) return null;
         return (
           <section key={category} aria-labelledby={`projects-${category}`} style={{ marginBottom: '3rem' }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-              <h2 id={`projects-${category}`} style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--muted)', margin: 0 }}>{title}</h2>
-              {category === 'side' && <span style={{ fontSize: '0.75rem', color: 'var(--dim)' }}>iOS & Mobile Apps</span>}
+            <div style={{ marginBottom: '1rem' }}>
+              <h2 id={`projects-${category}`} style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '1.3rem', letterSpacing: '-0.02em', lineHeight: 1.3, color: 'var(--text)', margin: 0 }}>{title}</h2>
+              {category === 'side' && <p style={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: 1.65, color: 'var(--muted)', marginTop: '0.5rem' }}>I’ve worked as an iOS developer, contributing to four released products reaching over 10,000 users.</p>}
             </div>
             <div className="projects-grid">
               {projects.map(p => <ProjectCard key={p.title} project={p} onOpen={onOpen} />)}
