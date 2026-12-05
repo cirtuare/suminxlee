@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { MailIcon, GithubIcon, LinkedinIcon, DocumentIcon } from '../icons';
 import { useIsMobile } from '../hooks/useIsMobile';
 import Eyebrow from './Eyebrow';
@@ -15,9 +16,8 @@ const JUHO_KIM = <a href="https://juhokim.com/" target="_blank" rel="noopener no
 
 const NEWS = [
   { date: 'Jul 2026', text: <>Joined {KIXLAB} @ KAIST, advised by Prof. {JUHO_KIM}.</> },
-  { date: 'May 2026', text: 'Opened my personal website!' },
   { date: 'May 2026', text: 'Selected for SNU’s Undergraduate Research Grant (Independent Research).' },
-  { date: 'Apr 2026', text: 'Selected for AI·SW Maestro.' },
+  { date: 'Apr 2026', text: 'Selected for AI·SW Maestro, a nationwide software training program supported by the Ministry of Science and ICT.' },
   { date: 'Feb 2026', text: <>Joined <a href="https://capp.snu.ac.kr/imsi/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>IMSI Lab</a> @ SNU, advised by Profs. <a href="https://scholar.google.com/citations?user=vyNLRqgAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>Hyukjae Lee</a> and Nam-Joon Kim.</> },
   { date: 'Jan 2026', text: 'Presented a poster at HCI Korea 2026.' },
 ];
@@ -39,13 +39,27 @@ function ProfileLinks() {
 export default function About() {
   const mobile = useIsMobile();
   const px = mobile ? '1.25rem' : '2.5rem';
+  const newsRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const list = newsRef.current;
+    if (!list) return;
+    const rows = Array.from(list.children).slice(0, 3);
+    const resize = () => {
+      list.style.maxHeight = `${rows.reduce((height, row) => height + row.getBoundingClientRect().height, 0)}px`;
+    };
+    const observer = new ResizeObserver(resize);
+    rows.forEach(row => observer.observe(row));
+    resize();
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="page-enter" style={{ position: 'relative' }}>
 
       <div style={{
         position: 'relative', zIndex: 1,
-        padding: mobile ? `2.5rem 1.5rem 3.5rem` : `3rem 2.5rem 4rem`,
+        padding: mobile ? `2.5rem 1.5rem 1.5rem` : `3rem 2.5rem 2rem`,
         display: 'flex', flexDirection: 'column', gap: '2.5rem',
       }}>
 
@@ -138,7 +152,7 @@ export default function About() {
             <Eyebrow style={{ fontWeight: 600, fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'none' }}>News</Eyebrow>
             <div style={{ flex: 1, height: 1, background: 'rgba(40,8,14,0.08)' }} />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div ref={newsRef} className="news-list" role="region" aria-label="News" tabIndex={0}>
             {NEWS.map(({ date, text }, i) => (
               <div key={`${date}-${text}`} style={{
                 display: 'flex', gap: '1rem', alignItems: 'baseline',

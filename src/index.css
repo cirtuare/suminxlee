@@ -17,7 +17,7 @@
   --font: 'Pretendard', sans-serif;
 }
 
-html, body { height: 100%; overflow-x: hidden; }
+html, body { min-height: 100%; overflow-x: clip; }
 body { background: var(--bg); color: var(--text); font-family: var(--font); font-weight: 300; }
 
 #grain {
@@ -124,8 +124,10 @@ canvas { display: block; }
 .pub-row { transition: background 0.2s, border-radius 0.2s; border-radius: 0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; margin-left: -0.75rem; margin-right: -0.75rem; }
 .pub-row:hover { background: rgba(255, 255, 255, 0.52); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
-.site-container { width: 100%; max-width: 900px; margin-inline: auto; }
+.site-container { width: 100%; max-width: 1080px; margin-inline: auto; }
 .page-pad { padding: 4rem 2.5rem 6rem; }
+.portfolio-section { scroll-margin-top: 5rem; }
+.news-list { overflow-y: auto; max-height: 10rem; overscroll-behavior-y: contain; padding-right: 0.5rem; scrollbar-width: thin; scrollbar-color: rgba(240,80,110,0.25) transparent; }
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 
 @media (max-width: 768px) {

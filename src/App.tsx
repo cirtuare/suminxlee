@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { Routes, Route, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { Tab, Project } from './types';
 import { PROJECTS } from './data/projects';
 import Layout from './components/Layout';
@@ -29,18 +29,57 @@ function ProjectsRoute() {
   return <Projects selected={selected} onOpen={openProject} onClose={closeProject} />;
 }
 
-function TabLayout({ tab }: { tab: Tab }) {
+function HomePage() {
   const navigate = useNavigate();
-  const setTab = useCallback((t: Tab) => {
-    navigate(`/${t === 'about' ? '' : t}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const location = useLocation();
+  const firstScroll = useRef(true);
+  const [activeTab, setActiveTab] = useState<Tab>(location.hash === '#publications' ? 'publications' : 'about');
+
+  useEffect(() => {
+    const target = location.hash === '#publications' ? 'publications' : 'about';
+    const behavior = firstScroll.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    document.getElementById(target)?.scrollIntoView({ behavior, block: 'start' });
+    firstScroll.current = false;
+  }, [location.key, location.hash]);
+
+  useEffect(() => {
+    const updateTab = () => {
+      const top = document.getElementById('publications')?.getBoundingClientRect().top;
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 80;
+      setActiveTab(top !== undefined && top <= headerBottom + 100 ? 'publications' : 'about');
+    };
+    window.addEventListener('scroll', updateTab, { passive: true });
+    window.addEventListener('resize', updateTab);
+    updateTab();
+    return () => {
+      window.removeEventListener('scroll', updateTab);
+      window.removeEventListener('resize', updateTab);
+    };
+  }, []);
+
+  const setTab = useCallback((tab: Tab) => {
+    navigate(tab === 'publications' ? '/#publications' : tab === 'projects' ? '/projects' : '/');
+    if (tab === 'projects') window.scrollTo({ top: 0 });
   }, [navigate]);
 
   return (
-    <Layout tab={tab} setTab={setTab}>
-      {tab === 'about'        && <About />}
-      {tab === 'publications' && <Publications />}
-      {tab === 'projects'     && <ProjectsRoute />}
+    <Layout tab={activeTab} setTab={setTab}>
+      <section id="about" className="portfolio-section" aria-label="About"><About /></section>
+      <section id="publications" className="portfolio-section" aria-label="Publications"><Publications /></section>
+    </Layout>
+  );
+}
+
+function ProjectsPage() {
+  const navigate = useNavigate();
+  const setTab = useCallback((t: Tab) => {
+    navigate(t === 'publications' ? '/#publications' : t === 'projects' ? '/projects' : '/');
+    window.scrollTo({ top: 0 });
+  }, [navigate]);
+
+  return (
+    <Layout tab="projects" setTab={setTab}>
+      <ProjectsRoute />
     </Layout>
   );
 }
@@ -48,10 +87,10 @@ function TabLayout({ tab }: { tab: Tab }) {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<TabLayout tab="about" />} />
-      <Route path="/publications" element={<TabLayout tab="publications" />} />
-      <Route path="/projects" element={<TabLayout tab="projects" />} />
-      <Route path="/projects/:slug" element={<TabLayout tab="projects" />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/publications" element={<Navigate to="/#publications" replace />} />
+      <Route path="/projects" element={<ProjectsPage />} />
+      <Route path="/projects/:slug" element={<ProjectsPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

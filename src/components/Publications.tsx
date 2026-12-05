@@ -73,9 +73,9 @@ export default function Publications() {
     <div className="page-enter page-pad">
       <div ref={f} className="fi">
         <div style={{ marginBottom: '2.5rem' }}>
-          <h1 style={{ fontFamily: 'var(--font)', fontWeight: 500, fontSize: 'clamp(1.1rem,2vw,1.6rem)', letterSpacing: '-0.04em', color: 'rgba(40,8,14,0.72)', lineHeight: 1, margin: 0 }}>Publications</h1>
+          <h2 style={{ fontFamily: 'var(--font)', fontWeight: 500, fontSize: 'clamp(1.1rem,2vw,1.6rem)', letterSpacing: '-0.04em', color: 'rgba(40,8,14,0.72)', lineHeight: 1, margin: 0 }}>Publications</h2>
         </div>
-        {['Full Papers', 'Posters, Preprints'].map((group, index) => {
+        {['Conference', 'Poster/Preprints'].map((group, index) => {
           const pubs = PUBS.filter(p => (p.type === 'Conference') === (index === 0));
           return (
             <section key={group} aria-labelledby={`pub-group-${index}`} style={{ marginBottom: '2rem' }}>

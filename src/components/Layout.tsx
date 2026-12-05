@@ -39,7 +39,7 @@ export default function Layout({ tab, setTab, children }: Props) {
           </button>
           <nav className="nav-tabs" style={{ marginLeft: 'auto' }}>
             {TABS.map(t => (
-              <button key={t} onClick={() => setTab(t)} style={{
+              <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'location' : undefined} style={{
                 background: tab === t ? 'rgba(255,255,255,0.55)' : 'none',
                 backdropFilter: tab === t ? 'blur(16px)' : 'none',
                 WebkitBackdropFilter: tab === t ? 'blur(16px)' : 'none',
