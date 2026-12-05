@@ -35,6 +35,7 @@ export const PUBS: Publication[] = [
     venue: 'IEEE ICCE-ASIA 2026',
     acknowledgment: 'Supported by SNU’s Undergraduate Research Grant (Independent Research)',
     note: 'Co-first author · Equal contribution',
+    href: 'https://arxiv.org/abs/2612.03188',
   },
   {
     id: 'p.3', type: 'Poster', year: '2026',
