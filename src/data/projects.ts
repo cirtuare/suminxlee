@@ -1,16 +1,4 @@
-import type { Project, TagName } from '../types';
-
-export const ALL_TAGS: TagName[] = ['HCI', 'Civil Eng', 'Design', 'iOS', 'Medical', 'ML', 'Dev'];
-
-export const TAG_COL: Record<TagName, string> = {
-  'HCI': '#F0506E',
-  'Civil Eng': '#E8604A',
-  'Design': '#E84060',
-  'iOS': '#DA3055',
-  'Medical': '#D02848', 
-  'ML': '#C82040',
-  'Dev': '#B81838',
-};
+import type { Project } from '../types';
 
 export const PROJECTS: Project[] = [
 
@@ -22,7 +10,6 @@ export const PROJECTS: Project[] = [
     period: '2026',
     role: 'Developer',
     venue: 'Interactive Demo',
-    tags: ['Civil Eng', 'Dev'],
     cg: 'cg4',
     thumbnail: '/projects/campusrest/assets/map_iso.webp',
     bullets: [],
@@ -35,7 +22,6 @@ export const PROJECTS: Project[] = [
     period: 'Sep 2025 – Present',
     role: 'Mobile Developer (React Native)',
     venue: 'App Store Released',
-    tags: ['Dev'],
     cg: 'cg9',
     thumbnail: '/projects/AllClear/img/1.png',
     links: [
@@ -71,7 +57,6 @@ export const PROJECTS: Project[] = [
     period: 'Mar 2024 – Present',
     role: 'iOS Developer',
     venue: 'App Store Released',
-    tags: ['iOS', 'Dev'],
     cg: 'cg6',
     thumbnail: '/projects/Siksha/thumbnail.png',
     links: [
@@ -113,7 +98,6 @@ export const PROJECTS: Project[] = [
     period: '2026',
     role: 'Co-author',
     venue: 'Under review',
-    tags: ['Medical', 'ML'],
     pinned: true,
     cg: 'cg2',
     thumbnail: '/projects/MATHENA/thumbnail.png',
@@ -147,7 +131,6 @@ export const PROJECTS: Project[] = [
     period: 'Jul 2025 – Dec 2025',
     role: 'Project Lead · Full-Stack Software Developer',
     venue: 'HCI Korea 2026',
-    tags: ['HCI', 'Design', 'iOS'],
     pinned: true,
     cg: 'cg1',
     thumbnail: '/projects/Color3D/thumbnail.png',
@@ -189,7 +172,6 @@ export const PROJECTS: Project[] = [
     period: 'Jan 2025 – Oct 2025',
     role: 'iOS Lead Developer',
     venue: 'App Store Released',
-    tags: ['iOS', 'Dev'],
     pinned: true,
     cg: 'cg5',
     thumbnail: '/projects/Acon/thumbnail.png',
@@ -235,7 +217,6 @@ export const PROJECTS: Project[] = [
     period: 'Jul 2024 – Mar 2025',
     role: 'iOS Developer',
     venue: 'App Store Released',
-    tags: ['iOS', 'Dev'],
     cg: 'cg7',
     thumbnail: '/projects/Dateroad/thumbnail.png',
     links: [
@@ -276,7 +257,6 @@ export const PROJECTS: Project[] = [
     period: 'Mar 2024 – Nov 2024',
     role: 'Co-Author',
     venue: 'KSCE 2024 Convention',
-    tags: ['Civil Eng', 'Dev'],
     cg: 'cg4',
     thumbnail: '/projects/Fractal/thumbnail.png',
     links: [

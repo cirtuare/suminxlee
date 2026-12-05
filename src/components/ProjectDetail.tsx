@@ -45,11 +45,6 @@ export default function ProjectDetail({ project, onBack }: Props) {
         </button>
 
         <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)', padding: mobile ? '2rem 1.25rem' : '3rem 2.5rem', maxWidth: 760, width: '100%' }}>
-          <div style={{ display: 'flex', gap: '0.38rem', flexWrap: 'wrap', marginBottom: '0.8rem' }}>
-            {project.tags.map(t => (
-              <div key={t} style={{ fontFamily: 'var(--font)', fontWeight: 500, fontSize: '0.625rem', letterSpacing: '0.1em', padding: '0.24rem 0.65rem', borderRadius: '9999px', background: 'rgba(255,255,255,0.18)', border: '0.5px solid rgba(255,255,255,0.5)', color: '#fff' }}>{t}</div>
-            ))}
-          </div>
           <h1 style={{ fontFamily: 'var(--font)', fontWeight: 800, fontSize: mobile ? 'clamp(2rem,9vw,2.8rem)' : 'clamp(2.5rem,5vw,4rem)', lineHeight: 0.95, letterSpacing: '-0.03em', color: '#fff', marginBottom: '0.6rem' }}>{project.title}</h1>
           <p style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.8rem' : '0.88rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.5 }}>{project.subtitle}</p>
         </div>

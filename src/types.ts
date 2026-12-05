@@ -1,6 +1,5 @@
 export type Tab = 'about' | 'publications' | 'projects';
 export type PubType = 'Conference' | 'Poster' | 'Preprint';
-export type TagName = 'HCI' | 'Civil Eng' | 'Design' | 'iOS' | 'Medical' | 'ML' | 'Dev';
 
 export interface Publication {
   id: string;
@@ -33,7 +32,6 @@ export interface Project {
   period: string;
   role: string;
   venue: string;
-  tags: TagName[];
   cg: string;
   thumbnail?: string;
   thumbnailPosition?: string;
