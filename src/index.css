@@ -126,8 +126,10 @@ canvas { display: block; }
 
 .site-container { width: 100%; max-width: 900px; margin-inline: auto; }
 .page-pad { padding: 4rem 2.5rem 6rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 
 @media (max-width: 768px) {
+  .projects-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
   .nav-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 0; padding: 0 0.25rem; }
   .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-spacer { display: none !important; }

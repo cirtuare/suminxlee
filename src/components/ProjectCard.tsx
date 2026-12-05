@@ -18,7 +18,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
       ref={ref} className="fi"
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
-      onClick={() => onOpen(project)}
+      onClick={project.href ? undefined : () => onOpen(project)}
       style={{
         borderRadius: '1.15rem', overflow: 'hidden', position: 'relative', cursor: 'pointer',
         transform: hov ? 'translateY(-5px) scale(1.015)' : 'none',
@@ -27,6 +27,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
         boxShadow: hov ? '0 8px 32px rgba(40,8,14,0.14)' : '0 2px 12px rgba(40,8,14,0.07)',
       }}
     >
+      {project.href && <a href={withBase(project.href)} aria-label={`Open ${project.title}`} style={{ position: 'absolute', inset: 0, zIndex: 1 }} />}
       {project.thumbnail ? (
         <img
           src={withBase(project.thumbnail)}

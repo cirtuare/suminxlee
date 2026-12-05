@@ -48,7 +48,7 @@ export default function Projects({ selected, onOpen, onClose }: Props) {
           ))}
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(270px, 100%), 1fr))', gap: '1.1rem' }}>
+      <div className="projects-grid">
         {filtered.map(p => <ProjectCard key={p.title} project={p} onOpen={onOpen} />)}
       </div>
     </div>

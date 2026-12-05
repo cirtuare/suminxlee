@@ -15,6 +15,19 @@ export const TAG_COL: Record<TagName, string> = {
 export const PROJECTS: Project[] = [
 
   {
+    title: 'CampusRest',
+    subtitle: 'Agent-Based Campus Rest Simulation',
+    href: '/projects/campusrest/',
+    period: '2026',
+    role: 'Developer',
+    venue: 'Interactive Demo',
+    tags: ['Civil Eng', 'Dev'],
+    cg: 'cg4',
+    thumbnail: '/projects/campusrest/assets/map_iso.webp',
+    bullets: [],
+  },
+
+  {
     title: 'AllClear',
     subtitle: 'SNU Club Discovery App',
     period: 'Sep 2025 – Present',

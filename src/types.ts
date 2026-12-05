@@ -27,6 +27,7 @@ export type BlogBlock =
 
 export interface Project {
   title: string;
+  href?: string;
   subtitle: string;
   period: string;
   role: string;
