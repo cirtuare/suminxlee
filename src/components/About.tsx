@@ -113,9 +113,10 @@ export default function About({ children }: { children?: ReactNode }) {
             <p style={{ margin: 0 }}>
               My research interests lie in{' '}
               <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
-              {' '}and{' '}
-              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI)</span>.
-              {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
+              {', especially '}
+              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI) and creativity support</span>.
+              {' '}I want to understand how people communicate and collaborate with generative AI while their ideas are still taking shape.
+              {' '}I’m curious about how visual and multimodal interfaces can help people express what they have in mind and refine it as they work.
             </p>
           </div>
           {children && <div style={{ minWidth: 0, width: '100%', order: 5 }}>{children}</div>}
