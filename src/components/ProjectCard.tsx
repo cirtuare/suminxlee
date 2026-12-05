@@ -41,7 +41,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1.1rem 1.2rem' }}>
         <h3 style={{ fontFamily: 'var(--font)', fontWeight: 800, fontSize: 'clamp(1rem,1.55vw,1.25rem)', lineHeight: 1.05, letterSpacing: '-0.02em', color: 'var(--text)', marginBottom: '0.2rem' }}>{project.title}</h3>
         <div style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.65rem', color: 'var(--muted)', lineHeight: 1.4, marginBottom: '0.7rem' }}>{project.subtitle}</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.6rem', borderTop: '1px solid rgba(40,8,14,0.08)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem 0.5rem', paddingTop: '0.6rem', borderTop: '1px solid rgba(40,8,14,0.08)' }}>
           <span style={{ fontFamily: 'var(--font)', fontWeight: 600, fontSize: '0.6rem', color: 'var(--pink)' }}>{project.venue}</span>
           <span style={{ fontFamily: 'var(--font)', fontWeight: 300, fontSize: '0.57rem', color: 'var(--dim)', whiteSpace: 'nowrap' }}>{project.period}</span>
         </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PUBS } from '../data/publications';
 import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -6,12 +7,12 @@ import type { Publication } from '../types';
 
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const clickable = !!p.href;
+  const clickable = !!p.href && !p.projectHref;
   const mobile = useIsMobile();
 
   const inner = (
     <div
-      className="pub-row pub-grid"
+      className={`pub-row pub-grid${p.projectHref ? ' has-project' : ''}`}
       onMouseEnter={() => clickable && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -35,6 +36,12 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', paddingTop: '0.05rem' }}>
         <span className="pub-year" style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.66rem', color: 'var(--dim)' }}>{p.year}</span>
+        {p.projectHref && (
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', fontSize: '0.7rem', fontWeight: 500 }}>
+            {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Paper: ${p.title}`} style={{ color: 'var(--pink)', textUnderlineOffset: '0.15em' }}>Paper</a>}
+            <Link to={p.projectHref} aria-label={`Project: ${p.title}`} onClick={() => window.scrollTo({ top: 0 })} style={{ color: 'var(--pink)', textUnderlineOffset: '0.15em' }}>Project</Link>
+          </div>
+        )}
         {clickable && (
           <div style={{
             width: 22, height: 22,

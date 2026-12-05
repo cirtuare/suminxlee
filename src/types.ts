@@ -11,6 +11,7 @@ export interface Publication {
   note: string;
   acknowledgment?: string;
   href?: string;
+  projectHref?: string;
 }
 
 export type BlogBlock =
@@ -27,6 +28,7 @@ export type BlogBlock =
 export interface Project {
   title: string;
   category: 'academic' | 'side';
+  listed?: boolean;
   href?: string;
   subtitle: string;
   period: string;

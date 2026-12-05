@@ -32,7 +32,7 @@ export default function Projects({ selected, onOpen, onClose }: Props) {
         { category: 'academic', title: 'Academic Projects' },
         { category: 'side', title: 'Apps' },
       ].map(({ category, title }) => {
-        const projects = sorted.filter(p => p.category === category);
+        const projects = sorted.filter(p => p.category === category && p.listed !== false);
         if (!projects.length) return null;
         return (
           <section key={category} aria-labelledby={`projects-${category}`} style={{ marginBottom: '3rem' }}>

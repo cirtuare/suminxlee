@@ -51,6 +51,7 @@ export const PUBS: Publication[] = [
     venue: 'Under review',
     note: 'Co-author',
     href: 'https://arxiv.org/abs/2604.00537',
+    projectHref: '/projects/mathena',
   },
   {
     id: 'p.1', type: 'Poster', year: '2024',
@@ -59,5 +60,6 @@ export const PUBS: Publication[] = [
     venue: 'KSCE 2024 Convention',
     note: 'Co-author',
     href: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12088233',
+    projectHref: '/projects/river-memory',
   },
 ];

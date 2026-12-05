@@ -128,6 +128,7 @@ canvas { display: block; }
   .about-grid { grid-template-columns: 1fr !important; height: auto !important; overflow: visible !important; }
   .about-photo { min-height: 200px !important; max-height: 220px !important; }
   .pub-grid { grid-template-columns: minmax(0, 1fr) 24px !important; }
+  .pub-grid.has-project { grid-template-columns: minmax(0, 1fr) 52px !important; }
   .pub-year { display: none !important; }
   .cv-row { grid-template-columns: 1fr !important; }
   .cv-row-right { display: none !important; }

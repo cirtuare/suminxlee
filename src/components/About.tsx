@@ -64,14 +64,7 @@ export default function About({ children }: { children?: ReactNode }) {
         padding: mobile ? '2.5rem 1.5rem 2rem' : '3rem 2.5rem 3rem',
       }}>
         <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', gap: '2rem', minWidth: 0 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', order: 0 }}>
-            <h1 style={{
-              fontFamily: 'var(--font)', fontWeight: mobile ? 700 : 600,
-              fontSize: mobile ? 'clamp(2.4rem,10vw,3rem)' : '2.75rem',
-              lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0,
-            }}>
-              Sumin Lee
-            </h1>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', order: 1 }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
               <div className="profile-photo" style={{
                 width: mobile ? '62%' : '100%', maxWidth: 210, aspectRatio: '4/5',
@@ -83,7 +76,14 @@ export default function About({ children }: { children?: ReactNode }) {
             </div>
           </div>
 
-          <div style={{ minWidth: 0, width: '100%', order: 2 }}>
+          <p className="profile-intro" style={{ margin: 0, order: 2, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.8125rem', color: 'var(--muted)', lineHeight: 1.75 }}>
+            Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
+            <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)' }}>Information Science & Culture</strong> at{' '}
+            <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
+            {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
+          </p>
+
+          <div style={{ minWidth: 0, width: '100%', order: 4 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <Eyebrow style={{ fontWeight: 600, fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'none' }}>News</Eyebrow>
               <div style={{ flex: 1, height: 1, background: 'rgba(40,8,14,0.08)' }} />
@@ -104,13 +104,12 @@ export default function About({ children }: { children?: ReactNode }) {
         </div>
 
         <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', gap: '2.25rem', minWidth: 0 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 1, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
-            <p style={{ margin: 0 }}>
-              Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
-              <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)', whiteSpace: 'nowrap' }}>Information Science & Culture</strong> at{' '}
-              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
-              {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
-            </p>
+          <h1 style={{
+            fontFamily: 'var(--font)', fontWeight: mobile ? 700 : 600,
+            fontSize: mobile ? 'clamp(2.4rem,10vw,3rem)' : '2.75rem',
+            lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0, order: 0,
+          }}>Sumin Lee</h1>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
             <p style={{ margin: 0 }}>
               My research interests lie in{' '}
               <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
@@ -119,7 +118,7 @@ export default function About({ children }: { children?: ReactNode }) {
               {' '}I’m interested in designing interactions that support communication and collaboration between people and generative AI.
             </p>
           </div>
-          {children && <div style={{ minWidth: 0, width: '100%', order: 3 }}>{children}</div>}
+          {children && <div style={{ minWidth: 0, width: '100%', order: 5 }}>{children}</div>}
         </div>
       </div>
     </div>
