@@ -5,10 +5,10 @@ import Eyebrow from './Eyebrow';
 import { withBase } from '../utils/withBase';
 
 const SOCIAL = [
-  { Icon: MailIcon,     href: 'mailto:cirtuare@snu.ac.kr',           label: 'cirtuare@snu.ac.kr' },
-  { Icon: GithubIcon,   href: 'https://github.com/cirtuare',          label: 'github.com/cirtuare' },
-  { Icon: LinkedinIcon, href: 'https://www.linkedin.com/in/cirtuare', label: 'linkedin.com/in/cirtuare' },
-  { Icon: DocumentIcon, href: withBase('/cv/Sumin-Lee-CV.pdf'),   label: 'Curriculum vitae (PDF)' },
+  { Icon: MailIcon,     href: 'mailto:cirtuare@snu.ac.kr',           label: 'Email' },
+  { Icon: GithubIcon,   href: 'https://github.com/cirtuare',          label: 'GitHub' },
+  { Icon: LinkedinIcon, href: 'https://www.linkedin.com/in/cirtuare', label: 'LinkedIn' },
+  { Icon: DocumentIcon, href: withBase('/cv/Sumin-Lee-CV.pdf'),   label: 'CV (PDF)' },
 ];
 
 const KIXLAB = <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a>;
@@ -17,7 +17,7 @@ const JUHO_KIM = <a href="https://juhokim.com/" target="_blank" rel="noopener no
 const NEWS = [
   { date: 'Jul 2026', text: <>Joined {KIXLAB} @ KAIST, advised by Prof. {JUHO_KIM}.</> },
   { date: 'May 2026', text: 'Selected for SNU’s Undergraduate Research Grant (Independent Research).' },
-  { date: 'Apr 2026', text: 'Selected for AI·SW Maestro, a nationwide software training program supported by the Ministry of Science and ICT.' },
+  { date: 'Apr 2026', text: 'Selected for AI·SW Maestro (Ministry of Science and ICT).' },
   { date: 'Feb 2026', text: <>Joined <a href="https://capp.snu.ac.kr/imsi/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>IMSI Lab</a> @ SNU, advised by Profs. <a href="https://scholar.google.com/citations?user=vyNLRqgAAAAJ&hl=ko" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>Hyukjae Lee</a> and Nam-Joon Kim.</> },
   { date: 'Jan 2026', text: 'Presented a poster at HCI Korea 2026.' },
 ];
@@ -67,7 +67,7 @@ export default function About({ children }: { children?: ReactNode }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', order: 1 }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
               <div className="profile-photo" style={{
-                width: mobile ? '62%' : '100%', maxWidth: 210, aspectRatio: '4/5',
+                width: mobile ? '62%' : '100%', maxWidth: 180, aspectRatio: '4/5',
                 WebkitMaskImage: MASK, maskImage: MASK,
               }}>
                 <img src={withBase('/img/prof-pic-crop.jpg')} alt="Sumin Lee" />
