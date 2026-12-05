@@ -24,6 +24,16 @@ const NEWS = [
 
 const MASK = 'radial-gradient(ellipse 95% 95% at 50% 42%, black 72%, transparent 100%)';
 
+function ResearchTags() {
+  return (
+    <ul className="research-tags" aria-label="Research interests" role="list">
+      {['Human-AI Interaction', 'Creativity Support Tools', 'Multimodal Interaction', 'Vision-based Interaction'].map(interest => (
+        <li key={interest}>{interest}</li>
+      ))}
+    </ul>
+  );
+}
+
 function ProfileLinks() {
   return (
     <div className="profile-links" style={{ display: 'flex', justifyContent: 'center', gap: '0.35rem' }}>
@@ -110,14 +120,11 @@ export default function About({ children }: { children?: ReactNode }) {
             lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0, order: 0,
           }}>Sumin Lee</h1>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
-            <p style={{ margin: 0 }}>
-              My research interests lie in{' '}
-              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-computer interaction (HCI)</span>
-              {', especially '}
-              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>human-AI interaction (HAI) and creativity support</span>.
-              {' '}I want to understand how people communicate and collaborate with generative AI while their ideas are still taking shape.
-              {' '}I’m curious about how visual and multimodal interfaces can help people express what they have in mind and refine it as they work.
+            <p className="research-intro">
+              My main interest is <strong>human-AI interaction</strong>. I want to design tools that help people communicate and collaborate with generative AI.
+              {' '}I also enjoy designing new interaction techniques and building <strong>creativity support tools</strong>. I’m drawn to visual and multimodal interfaces that give people more ways to express what they mean on devices they already use.
             </p>
+            <ResearchTags />
           </div>
           {children && <div style={{ minWidth: 0, width: '100%', order: 5 }}>{children}</div>}
         </div>
