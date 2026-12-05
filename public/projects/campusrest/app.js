@@ -1,4 +1,4 @@
-/* 관악캠퍼스 에이전트 둘러보기 — plain canvas, no dependencies.
+/* CampusRest — plain canvas, no dependencies.
    Data: data/map.json (network, buildings, places + the registration matrix `iso.H` metres -> illustration pixels),
          data/agents.json (per-agent day timelines), assets/ (isometric map image, jacket sprites).
    Everything is drawn in illustration-pixel space; the camera is (x, y, zoom) in that space. */
@@ -29,10 +29,10 @@ Promise.all([J('data/map.json'), J('data/agents.json'), J('assets/sprites/manife
   EX = ex || {};
   const jobs = [IMG(m.iso.src).then(i => bgImg = i), IMG('assets/sprites/halo.png').then(i => haloImg = i)];
   for (const pose of Object.keys(man.poses)) for (let v = 0; v < man.variants.length; v++) jobs.push(IMG(`assets/sprites/${pose}_${v}.png`).then(i => { (SP[pose] = SP[pose] || [])[v] = i; }));
-  const glyphs = '0123456789동명z' + m.buildings.map(b => b.label || b.id + '동').join('') + d.agents.map(a => a.n).join('');
+  const glyphs = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-' + m.buildings.map(b => b.label || b.id).join('') + d.agents.map(a => a.n).join('');
   jobs.push(Promise.race([document.fonts.load('800 16px "Pretendard Variable"', glyphs), new Promise(r => setTimeout(r, 1500))]).catch(() => {}));   // canvas does not wait for webfont chunks
   await Promise.all(jobs); init(m, d, man);
-}).catch(() => { $('hint').textContent = '데이터를 불러오지 못했어요. web 폴더에서 python3 -m http.server 로 열어 주세요.'; });
+}).catch(() => { $('hint').textContent = 'Could not load the simulation. Please refresh the page or try again later.'; });
 
 /* projection: metres (x east, y north) -> illustration pixels */
 const proj = (x, y) => { const w = HM[6] * x + HM[7] * y + HM[8]; return [(HM[0] * x + HM[1] * y + HM[2]) / w, (HM[3] * x + HM[4] * y + HM[5]) / w]; };
@@ -61,36 +61,36 @@ function init(m, d, man) {
   let best = D.t0, bn = -1;  // start just before the busiest moment so the first screen is lively
   for (let t = D.t0; t < D.t1; t += 5) { let n = 0; for (const a of agents) { const w = where(a, t); if (w && w.mode !== 'c') n++; } if (n > bn) { bn = n; best = t; } }
   S.t = clamp(best - 4, D.t0, D.t1);
-  buildSide(); $('hint').textContent = '에이전트를 눌러 보세요 👆';
+  buildSide(); $('hint').textContent = 'Select a student to explore 👆';
   if (innerWidth < 760) syncSide(false);
   resize(); cam.x = tgt.x; cam.y = tgt.y; cam.z = tgt.z; setPlaying(S.playing); bind(); requestAnimationFrame(frame);
 }
 
 /* ---------- left drawer: conditions (read-only) + student filter ---------- */
-const syncSide = open => { $('side').classList.toggle('closed', !open); const t = $('sideTab'); t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', open ? '패널 접기' : '패널 열기'); };
+const syncSide = open => { $('side').classList.toggle('closed', !open); const t = $('sideTab'); t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', open ? 'Collapse panel' : 'Expand panel'); };
 const fill = e => e.style.setProperty('--p', (e.value - e.min) / (e.max - e.min) * 100 + '%');
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 function buildSide() {
   const dt = new Date(D.date + 'T00:00:00');
-  $('kvDate').textContent = `${D.date.replace(/-/g, '.')} (${'일월화수목금토'[dt.getDay()]})`;
-  $('kvPop').textContent = `합성 학생 ${agents.length}명`;
-  $('kvPlace').textContent = `야외 휴게공간 ${M.places.filter(p => p.kind === 'outdoor_rest').length}곳`;
+  $('kvDate').textContent = dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
+  $('kvPop').textContent = `${agents.length} simulated students`;
+  $('kvPlace').textContent = `${M.places.filter(p => p.kind === 'outdoor_rest').length} outdoor rest areas`;
   for (const y of [...new Set(agents.map(a => a.y))].sort((a, b) => a - b)) {
-    F.years.add(y); const b = mk('button', 'btn sm', y + '학년'); b.type = 'button'; b.setAttribute('aria-pressed', true);
+    F.years.add(y); const b = mk('button', 'btn sm', 'Year ' + y); b.type = 'button'; b.setAttribute('aria-pressed', true);
     b.onclick = () => { F.years.has(y) ? F.years.delete(y) : F.years.add(y); b.setAttribute('aria-pressed', F.years.has(y)); applyFilter(); }; $('years').append(b);
   }
   (D.prefs || []).forEach((pf, k) => {
     if (!['shade', 'table'].includes(pf.k)) return;  // the two items the v3 candidate rule and the place data actually use
     const v = agents.map(a => a.p && a.p[k]).filter(x => x != null), lo = Math.min(...v), hi = Math.max(...v); F.min[k] = lo;
-    const row = mk('div', 'prow'), lab = mk('span', 'flab', `${pf.name} 성향 (${lo}–${hi}점)  `), val = mk('b', null, '전체'), inp = mk('input'), id = 'pf' + k;
-    inp.type = 'range'; inp.id = id; inp.min = lo; inp.max = hi; inp.step = 1; inp.value = lo; inp.setAttribute('aria-label', `${pf.name} 성향 점수 최소값`); lab.append(val);
-    fill(inp); inp.oninput = () => { fill(inp); F.min[k] = +inp.value; val.textContent = F.min[k] <= lo ? '전체' : `${F.min[k]}점 이상`; applyFilter(); };
+    const row = mk('div', 'prow'), lab = mk('span', 'flab', `${pf.name} preference (${lo}–${hi})  `), val = mk('b', null, 'All'), inp = mk('input'), id = 'pf' + k;
+    inp.type = 'range'; inp.id = id; inp.min = lo; inp.max = hi; inp.step = 1; inp.value = lo; inp.setAttribute('aria-label', `Minimum ${pf.name.toLowerCase()} preference score`); lab.append(val);
+    fill(inp); inp.oninput = () => { fill(inp); F.min[k] = +inp.value; val.textContent = F.min[k] <= lo ? 'All' : `${F.min[k]} or higher`; applyFilter(); };
     row.append(lab, inp); $('prefs').append(row);
   });
   $('btnReset').onclick = () => { $('years').querySelectorAll('button').forEach(b => b.getAttribute('aria-pressed') !== 'true' && b.click()); $('prefs').querySelectorAll('input').forEach(i => { i.value = i.min; i.dispatchEvent(new Event('input')); }); };
   applyFilter();
 }
-function applyFilter() { $('shown').textContent = `· ${agents.filter(pass).length}명 표시 중`; if (S.sel != null && !pass(agents[S.sel])) deselect(); }
+function applyFilter() { $('shown').textContent = `· ${agents.filter(pass).length} shown`; if (S.sel != null && !pass(agents[S.sel])) deselect(); }
 
 /* ---------- agent state at time t ---------- */
 function segAt(a, t) { for (let i = a.g.length - 1; i >= 0; i--) { const s = a.g[i]; if (t >= s.a && t < s.b) return s; } return null; }
@@ -169,7 +169,7 @@ function draw() {
     if (!bd.cls && z < fitZ * 2.2) continue;
     const q = w2s(bd.u, bd.v - LIFT); if (q[0] < -60 || q[0] > W + 60 || q[1] < -40 || q[1] > H + 40) continue;
     if (!bd.cls && Math.hypot(q[0] - cx(), q[1] - cy()) > Math.min(W, H) * .42) continue;
-    const fs = clamp(10.5 * rel, 10, 16), n = inCls[bd.id], label = bd.label || bd.id + '동';
+    const fs = clamp(10.5 * rel, 10, 16), n = inCls[bd.id], label = bd.label || bd.id;
     g.font = `800 ${fs}px ${FF}`; const tw = g.measureText(label).width + fs * .9;
     g.fillStyle = 'rgba(255,255,255,.7)'; rr(g, q[0] - tw / 2, q[1] - fs * .75, tw, fs * 1.5, fs * .75); g.fill();
     g.fillStyle = bd.cls ? '#34507f' : '#7d705d'; g.fillText(label, q[0], q[1] + 1);
@@ -189,7 +189,7 @@ function draw() {
     if (p.id === (S.hp || S.pp)) { g.strokeStyle = 'rgba(217,120,106,.95)'; g.lineWidth = 2.5; g.beginPath(); g.arc(q[0], q[1], p.kind === 'outdoor_rest' ? 9 * m + 4 : clamp(7.5 * m, 10, 22) + 4, 0, 7); g.stroke(); }
     if (n >= 2 || (n && z > fitZ * 1.6)) {  // names live in the hover popup; the map only shows how many are resting here
       const fs = clamp(10 * rel, 10, 14), ly = q[1] + (p.kind === 'outdoor_rest' ? 12 + 5 * m : clamp(7.5 * m, 10, 22) + 11);
-      g.font = `800 ${fs}px ${FF}`; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,253,246,.94)'; g.fillStyle = '#c4503f'; g.strokeText(n + '명', q[0], ly); g.fillText(n + '명', q[0], ly);
+      g.font = `800 ${fs}px ${FF}`; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,253,246,.94)'; g.fillStyle = '#c4503f'; g.strokeText(String(n), q[0], ly); g.fillText(String(n), q[0], ly);
     }
   }
   // agents (far to near by image y; the selected one on top)
@@ -227,14 +227,14 @@ function ui() {
   const sl = $('slider'); if (document.activeElement !== sl || !sl.matches(':active')) sl.value = S.t; fill(sl);
   if (S.sel != null) cardState();
 }
-function setPlaying(p) { S.playing = p; const b = $('btnPlay'); b.innerHTML = `<svg class="ic"><use href="#i-${p ? 'pause' : 'play'}"/></svg>`; b.setAttribute('aria-label', p ? '일시정지' : '재생'); }
+function setPlaying(p) { S.playing = p; const b = $('btnPlay'); b.innerHTML = `<svg class="ic"><use href="#i-${p ? 'pause' : 'play'}"/></svg>`; b.setAttribute('aria-label', p ? 'Pause' : 'Play'); }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
 
 function select(i) {
   S.sel = i; document.body.classList.add('sel'); S.follow = true; lastPos = cur[i] || null; tgt.z = Math.min(fitZ * 2.7, maxZ());
   $('hint').hidden = true;
   const a = agents[i]; $('card').hidden = false; $('cName').textContent = a.n;
-  $('cInfo').textContent = `${D.depts[a.d].name} · ${a.y}학년`;
+  $('cInfo').textContent = `${D.depts[a.d].name} · Year\u00a0${a.y}`;
   drawAvatar(a); cardState(); relayout();
 }
 function deselect() { S.sel = null; document.body.classList.remove('sel'); S.follow = false; $('card').hidden = true; $('bubble').hidden = true; tgt.x = (study.x0 + study.x1) / 2; tgt.y = (study.y0 + study.y1) / 2; tgt.z = fitZ; relayout(); }
@@ -244,21 +244,21 @@ function drawAvatar(a) {
   g.drawImage(SP.hero_halo[a.vi], c.width / 2 - pm.ax * k, 160 - pm.ay * k, pm.w * k, pm.h * k);
 }
 function cardState() {
-  const a = agents[S.sel], c = cur[S.sel], s = c ? c.s : null; let st = '오늘 일정을 마쳤어요', why = '';
-  if (s) { if (s.k === 'w') st = `이동 중 → ${s.to}`; else if (s.k === 's') st = `휴식 중 · ${s.at}`; else st = s.s.includes('기다리') ? '수업 기다리는 중' : '수업 중'; why = s.why || ''; }
-  else if (S.t < a.g[0].a) st = '아직 학교에 오기 전이에요';
-  $('cState').textContent = st; $('cWhy').textContent = why ? `기록된 이유: ${why}` : '';
+  const a = agents[S.sel], c = cur[S.sel], s = c ? c.s : null; let st = 'Done for the day', why = '';
+  if (s) { if (s.k === 'w') st = `Walking to ${s.to}`; else if (s.k === 's') st = `Resting at ${s.at}`; else st = s.s.includes('waiting') ? 'Waiting for class' : 'In class'; why = s.why || ''; }
+  else if (S.t < a.g[0].a) st = 'Not on campus yet';
+  $('cState').textContent = st; $('cWhy').textContent = why ? `Recorded reason: ${why}` : '';
 }
 function updateBubble() {
   const b = $('bubble'); if (S.sel == null) { b.hidden = true; return; }
   const c = cur[S.sel] || lastPos; if (!c) { b.hidden = true; return; }
-  const text = cur[S.sel] ? cur[S.sel].s.s : '오늘은 여기까지! 내일 또 만나요 👋';
+  const text = cur[S.sel] ? cur[S.sel].s.s : 'That’s it for today. See you tomorrow! 👋';
   const q = w2s(c.u, c.v), size = agentSize() * 1.3;
   if (b.textContent !== text) b.textContent = text; b.hidden = false;
   const bw = b.offsetWidth, L = clamp(q[0], bw / 2 + 10, W - bw / 2 - 10), hb = $('pill').getBoundingClientRect().bottom + 8;
   b.style.left = L + 'px'; b.style.top = Math.max(b.offsetHeight + 12 + hb, q[1] - size * 1.2 - 12) + 'px'; b.style.setProperty('--tx', (q[0] - L) + 'px');
 }
-const KIND = { restaurants: '식당', cafes: '카페', convenience: '편의점', outdoor_rest: '야외 휴게공간' };
+const KIND = { restaurants: 'Restaurant', cafes: 'Cafe', convenience: 'Convenience store', outdoor_rest: 'Outdoor rest area' };
 function updatePop() {
   const id = S.hp || S.pp, p = id && plc[id], el = $('pop');
   if (!p) { el.hidden = true; el.dataset.id = ''; return; }
@@ -266,11 +266,11 @@ function updatePop() {
   if (el.dataset.id !== p.id) {  // static parts, rebuilt when the place changes
     el.dataset.id = p.id; el.classList.toggle('nophoto', !out); $('popName').textContent = p.name;
     const img = $('popImg'); img.hidden = !ex.photo; if (ex.photo) img.src = ex.photo; img.alt = p.name; $('popPhoto').querySelector('.ph').hidden = !!ex.photo;
-    const kv = $('popKV'); kv.textContent = ''; const yn = v => v ? '있음' : '없음';
-    (out ? [['그늘', `인공 그늘 ${yn(p.art)} · 자연 그늘 ${yn(p.nat)}`], ['좌석', p.seat || '정보 없음'], ['테이블', yn(p.table)], ['수용 인원', p.cap ? `${p.cap}명` : '정보 없음']] : [['종류', KIND[p.kind]]])
+    const kv = $('popKV'); kv.textContent = ''; const yn = v => v ? 'Yes' : 'No';
+    (out ? [['Shade', `Shelter: ${yn(p.art)} · Trees: ${yn(p.nat)}`], ['Seating', p.seat || 'Unknown'], ['Tables', yn(p.table)], ['Capacity', p.cap ? `${p.cap} people` : 'Unknown']] : [['Type', KIND[p.kind]]])
       .forEach(([k, v]) => kv.append(mk('dt', null, k), mk('dd', null, v)));
   }
-  const n = (S.at && S.at[p.id]) || 0, now = $('popNow'); now.textContent = out || n ? (n ? `지금 ${n}명이 쉬는 중` : '지금은 비어 있어요') : ''; now.className = 'now' + (n ? ' has' : '');
+  const n = (S.at && S.at[p.id]) || 0, now = $('popNow'); now.textContent = out || n ? (n ? `${n} ${n === 1 ? 'student resting' : 'students resting'}` : 'Currently empty') : ''; now.className = 'now' + (n ? ' has' : '');
   el.hidden = false;
   const q = w2s(p.u, p.v), w = el.offsetWidth, h = el.offsetHeight, top = q[1] - h - 20, minTop = $('pill').getBoundingClientRect().bottom + 8;
   el.style.left = clamp(q[0], w / 2 + 8, W - w / 2 - 8) + 'px'; el.style.top = (top < minTop ? q[1] + 22 : top) + 'px';
@@ -287,8 +287,8 @@ function bind() {
   document.querySelectorAll('#speeds button').forEach(b => b.onclick = () => { S.speed = +b.dataset.speed; document.querySelectorAll('#speeds button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   $('btnClose').onclick = deselect;
   $('sideTab').onclick = () => { syncSide($('side').classList.contains('closed')); relayout(); };
-  $('btnNext').onclick = () => { const a = agents[S.sel], n = a.g.find(s => (s.k === 'w' || s.k === 's') && s.a > S.t + .02); if (!n) { toast('오늘 이 학생의 이동은 여기까지예요'); return; } S.t = n.a + (n.k === 'w' ? .05 : 0); S.follow = true; };
-  $('btnRandom').onclick = () => { const v = cur.filter(c => c && c.mode !== 'c'); if (!v.length) { S.t = 12 * 60 + 5; toast('북적이는 점심 시간으로 이동했어요'); return; } select(v[Math.floor(Math.random() * v.length)].a.i); };
+  $('btnNext').onclick = () => { const a = agents[S.sel], n = a.g.find(s => (s.k === 'w' || s.k === 's') && s.a > S.t + .02); if (!n) { toast('This student has no more activities today.'); return; } S.t = n.a + (n.k === 'w' ? .05 : 0); S.follow = true; };
+  $('btnRandom').onclick = () => { const v = cur.filter(c => c && c.mode !== 'c'); if (!v.length) { S.t = 12 * 60 + 5; toast('Jumped to the busy lunchtime period.'); return; } select(v[Math.floor(Math.random() * v.length)].a.i); };
   addEventListener('keydown', e => { if (e.key === 'Escape') { S.pp = null; deselect(); } if (e.key === ' ' && !/BUTTON|INPUT|SUMMARY/.test(document.activeElement.tagName)) { e.preventDefault(); $('btnPlay').click(); } });
   // pointer: drag to pan, wheel / pinch to zoom, tap to pick
   const ptr = new Map(); let moved = 0;

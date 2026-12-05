@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>관악캠퍼스 에이전트 둘러보기</title>
-<meta name="description" content="합성 학생 225명이 하루 동안 수업 사이에 어디서 쉬는지 보여 주는 인터랙티브 지도. 에이전트를 누르면 이동 이유를 들려줍니다.">
+<title>CampusRest</title>
+<meta name="description" content="Explore where 225 simulated SNU students rest between classes. Select a student to discover the reasons behind their movements.">
 <meta name="theme-color" content="#f3ead9">
 <meta property="og:type" content="website">
-<meta property="og:title" content="관악캠퍼스 에이전트 둘러보기">
-<meta property="og:description" content="합성 학생 225명의 하루 시뮬레이션. 에이전트를 눌러 보세요.">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="CampusRest">
+<meta property="og:description" content="A day with 225 simulated students on SNU’s Gwanak Campus. Select a student to explore.">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
@@ -24,49 +24,49 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 </svg>
 
-<canvas id="map" role="img" aria-label="관악캠퍼스 지도 위를 걸어 다니는 합성 학생 에이전트들. 에이전트를 누르면 이동 이유가 나옵니다."></canvas>
+<canvas id="map" role="img" aria-label="Simulated students walking around SNU’s Gwanak Campus. Select a student to see the reasons behind their movements."></canvas>
 <div id="bubble" class="bubble" hidden></div>
 
-<aside id="side" class="glass" aria-label="둘러보기 설정">
+<aside id="side" class="glass" aria-label="Explorer settings">
   <div class="head">
     <div class="ttl">
-      <h1>관악캠퍼스 에이전트 둘러보기</h1>
-      <p class="sub">합성 학생 225명의 하루</p>
+      <h1>CampusRest</h1>
+      <p class="sub">A day with 225 simulated students</p>
     </div>
-    <button id="sideTab" class="tab" type="button" aria-expanded="true" aria-controls="sideBody" aria-label="패널 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="pane" x="3.5" y="4.5" width="6.5" height="15" rx="2" stroke="none"/><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"/><path d="M10 4.5v15M5.8 8.6h2.4M5.8 11.6h2.4M5.8 14.6h2.4"/></svg></button>
+    <button id="sideTab" class="tab" type="button" aria-expanded="true" aria-controls="sideBody" aria-label="Collapse panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="pane" x="3.5" y="4.5" width="6.5" height="15" rx="2" stroke="none"/><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"/><path d="M10 4.5v15M5.8 8.6h2.4M5.8 11.6h2.4M5.8 14.6h2.4"/></svg></button>
   </div>
   <div id="sideBody">
-    <p id="hint" class="hint">불러오는 중…</p>
+    <p id="hint" class="hint">Loading…</p>
 
     <section>
-      <h2>시뮬레이션 조건</h2>
+      <h2>Simulation details</h2>
       <dl class="kv">
-        <dt>날짜</dt><dd id="kvDate">-</dd>
-        <dt>모집단</dt><dd id="kvPop">-</dd>
-        <dt>장소</dt><dd id="kvPlace">-</dd>
+        <dt>Date</dt><dd id="kvDate">-</dd>
+        <dt>Population</dt><dd id="kvPop">-</dd>
+        <dt>Places</dt><dd id="kvPlace">-</dd>
       </dl>
     </section>
 
     <section id="filters">
-      <h2>학생 고르기 <span id="shown" class="count"></span></h2>
-      <div class="frow"><span class="flab">학년</span><div id="years" class="chips" role="group" aria-label="학년 선택"></div></div>
+      <h2>Filter students <span id="shown" class="count"></span></h2>
+      <div class="frow"><span class="flab">Year</span><div id="years" class="chips" role="group" aria-label="Filter by year"></div></div>
       <div id="prefs"></div>
-      <button id="btnReset" class="btn sm ghost" type="button">전체 보기</button>
+      <button id="btnReset" class="btn sm ghost" type="button">Show all</button>
     </section>
   </div>
 </aside>
 
-<div id="pill" class="glass" role="group" aria-label="지금 상황">
+<div id="pill" class="glass" role="group" aria-label="Current activity">
   <div id="clock" class="clock" aria-live="off">--:--</div>
-  <div id="temp" class="chip" aria-label="기온">--°C</div>
+  <div id="temp" class="chip" aria-label="Temperature">--°C</div>
   <ul class="stats">
-    <li><span class="dot rest"></span>야외 휴식 <b id="nRest">0</b></li>
-    <li><span class="dot walk"></span>이동 중 <b id="nWalk">0</b></li>
-    <li><span class="dot cls"></span>수업·건물 안 <b id="nCls">0</b></li>
+    <li><span class="dot rest"></span>Resting <b id="nRest">0</b></li>
+    <li><span class="dot walk"></span>Walking <b id="nWalk">0</b></li>
+    <li><span class="dot cls"></span>Indoors <b id="nCls">0</b></li>
   </ul>
 </div>
 
-<aside id="card" class="glass" hidden aria-label="선택한 에이전트">
+<aside id="card" class="glass" hidden aria-label="Selected student">
   <div class="cardtop">
     <canvas id="avatar" width="176" height="176" aria-hidden="true"></canvas>
     <div>
@@ -77,17 +77,17 @@
   </div>
   <p id="cWhy" class="why"></p>
   <div class="cardbtns">
-    <button id="btnNext" class="btn" type="button">다음 이동<svg class="ic"><use href="#i-next"/></svg></button>
-    <button id="btnClose" class="btn ghost" type="button" aria-label="선택 해제">닫기<svg class="ic line"><use href="#i-x"/></svg></button>
+    <button id="btnNext" class="btn" type="button">Next activity<svg class="ic"><use href="#i-next"/></svg></button>
+    <button id="btnClose" class="btn ghost" type="button" aria-label="Deselect student">Close<svg class="ic line"><use href="#i-x"/></svg></button>
   </div>
 </aside>
 
-<nav id="controls" class="glass" aria-label="재생 컨트롤">
-  <button id="btnRestart" class="btn icon" type="button" aria-label="처음부터"><svg class="ic"><use href="#i-prev"/></svg></button>
-  <button id="btnPlay" class="btn icon accent" type="button" aria-label="일시정지"><svg class="ic"><use href="#i-pause"/></svg></button>
-  <button id="btnRandom" class="btn accent" type="button" aria-label="아무나 만나기" title="아무나 만나기"><span class="emo" aria-hidden="true">🎲</span><span class="lbl">아무나 만나기</span></button>
-  <input id="slider" type="range" min="0" max="1" step="0.5" value="0" aria-label="시간 이동">
-  <div id="speeds" class="speeds" role="group" aria-label="재생 속도">
+<nav id="controls" class="glass" aria-label="Playback controls">
+  <button id="btnRestart" class="btn icon" type="button" aria-label="Restart"><svg class="ic"><use href="#i-prev"/></svg></button>
+  <button id="btnPlay" class="btn icon accent" type="button" aria-label="Pause"><svg class="ic"><use href="#i-pause"/></svg></button>
+  <button id="btnRandom" class="btn accent" type="button" aria-label="Meet a student" title="Meet a student"><span class="emo" aria-hidden="true">🎲</span><span class="lbl">Meet a student</span></button>
+  <input id="slider" type="range" min="0" max="1" step="0.5" value="0" aria-label="Seek through the day">
+  <div id="speeds" class="speeds" role="group" aria-label="Playback speed">
     <button type="button" class="btn sm" data-speed="1" aria-pressed="false">×1</button>
     <button type="button" class="btn sm" data-speed="3" aria-pressed="true">×3</button>
     <button type="button" class="btn sm" data-speed="10" aria-pressed="false">×10</button>
@@ -96,7 +96,7 @@
 </nav>
 
 <div id="pop" class="glass pop" hidden role="tooltip">
-  <div id="popPhoto" class="photo"><img id="popImg" alt="" hidden><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>사진 준비 중</span></div>
+  <div id="popPhoto" class="photo"><img id="popImg" alt="" hidden><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>Photo coming soon</span></div>
   <h3 id="popName">-</h3>
   <dl id="popKV" class="pkv"></dl>
   <p id="popNow" class="now"></p>
