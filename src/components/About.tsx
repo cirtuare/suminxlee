@@ -77,7 +77,7 @@ export default function About({ children }: { children?: ReactNode }) {
           </div>
 
           <p className="profile-intro" style={{ margin: 0, order: 2, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.8125rem', color: 'var(--muted)', lineHeight: 1.75 }}>
-            Hi! I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
+            I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
             <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)' }}>Information Science & Culture</strong> at{' '}
             <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
             {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
