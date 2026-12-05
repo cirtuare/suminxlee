@@ -134,7 +134,7 @@ const T = {
 function PdfButton() {
   return (
     <a
-      href={withBase('/cv/Sumin-Lee-Resume.pdf')}
+      href={withBase('/cv/Sumin-Lee-CV.pdf')}
       target="_blank"
       rel="noopener noreferrer"
       onMouseEnter={e => {

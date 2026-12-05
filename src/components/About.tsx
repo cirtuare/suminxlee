@@ -7,7 +7,7 @@ const SOCIAL = [
   { Icon: MailIcon,     href: 'mailto:cirtuare@snu.ac.kr',           label: 'cirtuare@snu.ac.kr' },
   { Icon: GithubIcon,   href: 'https://github.com/cirtuare',          label: 'github.com/cirtuare' },
   { Icon: LinkedinIcon, href: 'https://www.linkedin.com/in/cirtuare', label: 'linkedin.com/in/cirtuare' },
-  { Icon: DocumentIcon, href: withBase('/cv/Sumin-Lee-Resume.pdf'),   label: 'Curriculum vitae (PDF)' },
+  { Icon: DocumentIcon, href: withBase('/cv/Sumin-Lee-CV.pdf'),   label: 'Curriculum vitae (PDF)' },
 ];
 
 const KIXLAB = <a href="https://www.kixlab.org/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textUnderlineOffset: '0.15em' }}>KIXLAB</a>;
