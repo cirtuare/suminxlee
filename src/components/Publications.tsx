@@ -15,13 +15,12 @@ function PublicationArrow() {
 
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const hasAdditionalLinks = !!(p.projectHref || p.codeHref);
-  const clickable = !!p.href && !hasAdditionalLinks;
+  const clickable = !!p.href && !p.projectHref;
   const mobile = useIsMobile();
 
   const inner = (
     <div
-      className={`pub-row pub-grid${hasAdditionalLinks ? ' has-links' : ''}`}
+      className={`pub-row pub-grid${p.projectHref ? ' has-links' : ''}`}
       onMouseEnter={() => clickable && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -44,21 +43,20 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', paddingTop: '0.05rem' }}>
         <span className="pub-year" style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.66rem', color: 'var(--dim)' }}>{p.year}</span>
-        {hasAdditionalLinks && (
+        {p.projectHref && (
           <div className="pub-actions">
             {p.href && (
               <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Paper: ${p.title}`}>
                 <span>Paper</span><PublicationArrow />
               </a>
             )}
-            {p.projectHref && (
+            {p.projectHref.startsWith('/') ? (
               <Link to={p.projectHref} className="pub-project-link" aria-label={`Project: ${p.title}`} onClick={() => window.scrollTo({ top: 0 })}>
                 <span>Project</span><PublicationArrow />
               </Link>
-            )}
-            {p.codeHref && (
-              <a href={p.codeHref} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${p.title}`}>
-                <span>GitHub</span><PublicationArrow />
+            ) : (
+              <a href={p.projectHref} target="_blank" rel="noopener noreferrer" aria-label={`Project: ${p.title}`}>
+                <span>Project</span><PublicationArrow />
               </a>
             )}
           </div>
