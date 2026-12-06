@@ -11,6 +11,7 @@ export interface Publication {
   note: string;
   acknowledgment?: string;
   href?: string;
+  codeHref?: string;
   projectHref?: string;
 }
 

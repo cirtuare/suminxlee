@@ -5,19 +5,27 @@ import { useFade } from '../hooks/useFade';
 import { useIsMobile } from '../hooks/useIsMobile';
 import type { Publication } from '../types';
 
+function PublicationArrow() {
+  return (
+    <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const clickable = !!p.href && !p.projectHref;
+  const hasAdditionalLinks = !!(p.projectHref || p.codeHref);
+  const clickable = !!p.href && !hasAdditionalLinks;
   const mobile = useIsMobile();
 
   const inner = (
     <div
-      className={`pub-row pub-grid${p.projectHref ? ' has-project' : ''}`}
+      className={`pub-row pub-grid${hasAdditionalLinks ? ' has-links' : ''}`}
       onMouseEnter={() => clickable && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'grid',
-        gridTemplateColumns: 'minmax(0, 1fr) 52px',
         gap: mobile ? '1rem' : '1.75rem',
         padding: '1.85rem 0.75rem',
         alignItems: 'start',
@@ -36,10 +44,23 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', paddingTop: '0.05rem' }}>
         <span className="pub-year" style={{ fontFamily: 'var(--font)', fontWeight: 400, fontSize: '0.66rem', color: 'var(--dim)' }}>{p.year}</span>
-        {p.projectHref && (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', fontSize: '0.7rem', fontWeight: 500 }}>
-            {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Paper: ${p.title}`} style={{ color: 'var(--pink)', textUnderlineOffset: '0.15em' }}>Paper</a>}
-            <Link to={p.projectHref} aria-label={`Project: ${p.title}`} onClick={() => window.scrollTo({ top: 0 })} style={{ color: 'var(--pink)', textUnderlineOffset: '0.15em' }}>Project</Link>
+        {hasAdditionalLinks && (
+          <div className="pub-actions">
+            {p.href && (
+              <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Paper: ${p.title}`}>
+                <span>Paper</span><PublicationArrow />
+              </a>
+            )}
+            {p.projectHref && (
+              <Link to={p.projectHref} className="pub-project-link" aria-label={`Project: ${p.title}`} onClick={() => window.scrollTo({ top: 0 })}>
+                <span>Project</span><PublicationArrow />
+              </Link>
+            )}
+            {p.codeHref && (
+              <a href={p.codeHref} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${p.title}`}>
+                <span>GitHub</span><PublicationArrow />
+              </a>
+            )}
           </div>
         )}
         {clickable && (
@@ -53,9 +74,7 @@ function PubRow({ p, isLast }: { p: Publication; isLast: boolean }) {
             color: hovered ? 'var(--pink)' : 'rgba(240,80,110,0.45)',
             flexShrink: 0,
           }}>
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-              <path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            <PublicationArrow />
           </div>
         )}
       </div>

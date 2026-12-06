@@ -9,6 +9,7 @@ export const PUBS: Publication[] = [
     acknowledgment: 'Work conducted as part of AI·SW Maestro',
     note: 'Co-first author · Equal contribution',
     href: 'https://arxiv.org/abs/2611.40523',
+    codeHref: 'https://github.com/soma-launs/SCAPE',
   },
   {
     id: 'c.2', type: 'Conference', year: '2027',
