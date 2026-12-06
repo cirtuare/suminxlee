@@ -86,13 +86,6 @@ export default function About({ children }: { children?: ReactNode }) {
             </div>
           </div>
 
-          <p className="profile-intro" style={{ margin: 0, order: 2, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.8125rem', color: 'var(--muted)', lineHeight: 1.75 }}>
-            I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
-            <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)' }}>Information Science & Culture</strong> at{' '}
-            <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
-            {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
-          </p>
-
           <div style={{ minWidth: 0, width: '100%', order: 4 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
               <Eyebrow style={{ fontWeight: 600, fontSize: '0.75rem', letterSpacing: '0.04em', textTransform: 'none' }}>News</Eyebrow>
@@ -120,6 +113,12 @@ export default function About({ children }: { children?: ReactNode }) {
             lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0, order: 0,
           }}>Sumin Lee</h1>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
+            <p className="profile-intro" style={{ margin: 0 }}>
+              I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
+              <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)' }}>Information Science & Culture</strong> at{' '}
+              <span style={{ fontWeight: 600, color: 'rgba(40,8,14,0.72)' }}>Seoul National University</span>.
+              {' '}I’m currently working on video interfaces at KAIST Interaction Lab ({KIXLAB}), advised by Prof. {JUHO_KIM}.
+            </p>
             <p className="research-intro">
               My research interests center on <strong>human-AI interaction</strong> and <strong>creativity</strong>.
               {' '}I’m curious about how people communicate and collaborate with generative AI, and how that exchange shapes what they imagine and make.
