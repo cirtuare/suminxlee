@@ -123,7 +123,7 @@ export default function About({ children }: { children?: ReactNode }) {
             <p className="research-intro">
               My research centers on <strong>human-AI interaction</strong> and <strong>creativity</strong>.
               {' '}I’m curious about how people communicate and collaborate with generative AI, and how that exchange shapes what they imagine and make.
-              {' '}Some of my favorite interaction techniques treat creative actions themselves as input, giving people new ways to express intent on devices they already use.
+              {' '}New forms of visual and multimodal interaction also catch my eye, especially when I can try them on devices I already use.
             </p>
             <ResearchTags />
           </div>
