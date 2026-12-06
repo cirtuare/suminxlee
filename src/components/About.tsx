@@ -106,13 +106,13 @@ export default function About({ children }: { children?: ReactNode }) {
           </div>
         </div>
 
-        <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', gap: '2.25rem', minWidth: 0 }}>
+        <div style={{ display: mobile ? 'contents' : 'flex', flexDirection: 'column', minWidth: 0 }}>
           <h1 style={{
             fontFamily: 'var(--font)', fontWeight: mobile ? 700 : 600,
             fontSize: mobile ? 'clamp(2.4rem,10vw,3rem)' : '2.75rem',
             lineHeight: 1, color: 'rgba(40,8,14,0.72)', letterSpacing: '-0.04em', margin: 0, order: 0,
           }}>Sumin Lee</h1>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', marginTop: mobile ? 0 : '1.125rem', minWidth: 0, order: 3, fontFamily: 'var(--font)', fontWeight: 400, fontSize: mobile ? '0.9375rem' : '0.90625rem', color: 'var(--muted)', lineHeight: 1.75 }}>
             <p className="profile-intro" style={{ margin: 0 }}>
               I’m an undergraduate student in Civil, Urban & Environmental Engineering and{' '}
               <strong style={{ fontWeight: 700, color: 'rgba(40,8,14,0.72)' }}>Information Science & Culture</strong> at{' '}
@@ -125,7 +125,7 @@ export default function About({ children }: { children?: ReactNode }) {
             </p>
             <ResearchTags />
           </div>
-          {children && <div style={{ minWidth: 0, width: '100%', order: 5 }}>{children}</div>}
+          {children && <div style={{ marginTop: mobile ? 0 : '2.25rem', minWidth: 0, width: '100%', order: 5 }}>{children}</div>}
         </div>
       </div>
     </div>

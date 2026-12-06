@@ -98,7 +98,7 @@ export default function Publications() {
   return (
     <div className="page-enter">
       <div ref={f} className="fi">
-        <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '1.25rem' }}>
           <h2 style={{ fontFamily: 'var(--font)', fontWeight: 500, fontSize: 'clamp(1.1rem,2vw,1.6rem)', letterSpacing: '-0.04em', color: 'rgba(40,8,14,0.72)', lineHeight: 1, margin: 0 }}>Publications</h2>
         </div>
         {['Conference', 'Poster/Preprints'].map((group, index) => {
