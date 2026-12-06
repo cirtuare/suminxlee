@@ -127,13 +127,34 @@ canvas { display: block; }
   display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem;
   min-height: 24px; color: #a23451; text-decoration: none;
 }
-.pub-actions a:hover span, .pub-actions a:focus-visible span { text-decoration: underline; text-underline-offset: 0.15em; }
+.pub-actions a:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 0.15em; }
+.pub-paper-link { display: block; text-decoration: none; }
+.pub-arrow {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 22px; height: 22px; border: 1.5px solid rgba(240, 80, 110, 0.25); border-radius: 50%;
+  color: rgba(240, 80, 110, 0.45);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, color 0.22s ease;
+}
+.pub-actions .pub-arrow { width: 18px; height: 18px; }
+:is(.pub-paper-link, .pub-actions a):is(:hover, :focus-visible) .pub-arrow {
+  transform: scale(1.25); border-color: rgba(240, 80, 110, 0.6); color: var(--pink);
+}
 .pub-project-link svg { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-arrow { transition: none; }
+}
 
 .site-container { width: 100%; max-width: 1080px; margin-inline: auto; }
 .page-pad { padding: 4rem 2.5rem 6rem; }
 .portfolio-section { scroll-margin-top: 5rem; }
-.news-list { overflow-y: auto; max-height: 10rem; overscroll-behavior-y: contain; padding-right: 0.5rem; scrollbar-width: thin; scrollbar-color: rgba(240,80,110,0.25) transparent; }
+.news-list { overflow-y: auto; max-height: 10rem; overscroll-behavior-y: contain; padding-right: 0.5rem; }
+.news-list::-webkit-scrollbar { width: 3px; }
+.news-list::-webkit-scrollbar-track { background: transparent; }
+.news-list::-webkit-scrollbar-thumb { background: rgba(240, 80, 110, 0.25); }
+@supports not selector(::-webkit-scrollbar) {
+  .news-list { scrollbar-width: thin; scrollbar-color: rgba(240, 80, 110, 0.25) transparent; }
+}
 .projects-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
 
 @media (max-width: 1023px) {
