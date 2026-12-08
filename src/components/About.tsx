@@ -53,7 +53,7 @@ export default function About({ children }: { children?: ReactNode }) {
   useLayoutEffect(() => {
     const list = newsRef.current;
     if (!list) return;
-    const rows = Array.from(list.children).slice(0, 3);
+    const rows = Array.from(list.children).slice(0, 5);
     const resize = () => {
       list.style.maxHeight = `${rows.reduce((height, row) => height + row.getBoundingClientRect().height, 0)}px`;
     };
