@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     href: '/projects/campusrest/',
     period: '2026',
     role: 'Developer',
-    venue: 'Interactive Demo',
+    venue: 'Civil Engineering Capstone',
     cg: 'cg4',
     thumbnail: '/projects/campusrest/assets/map_iso.webp',
     bullets: [],
@@ -259,7 +259,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'An AI Companion for Emotional Support and Everyday Routines',
     period: 'Fall 2025',
     role: 'Project Team Member',
-    venue: 'HCI Coursework',
+    venue: 'HCI Theory & Practice',
     cg: 'cg8',
     thumbnail: '/projects/MyRhythm/thumbnail.png',
     links: [
