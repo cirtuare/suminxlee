@@ -53,9 +53,14 @@ export default function About({ children }: { children?: ReactNode }) {
   useLayoutEffect(() => {
     const list = newsRef.current;
     if (!list) return;
-    const rows = Array.from(list.children).slice(0, 5);
+    const rows = Array.from(list.children).slice(0, 3);
     const resize = () => {
-      list.style.maxHeight = `${rows.reduce((height, row) => height + row.getBoundingClientRect().height, 0)}px`;
+      const visibleHeight = rows.reduce((height, row) => height + row.getBoundingClientRect().height, 0);
+      list.style.maxHeight = `${visibleHeight}px`;
+      // The browser scales the thumb by the visible fraction of the list.
+      const thumbHeight = visibleHeight / rows.length / 2;
+      const trackHeight = thumbHeight * list.scrollHeight / visibleHeight;
+      list.style.setProperty('--news-scrollbar-inset', `${Math.max(0, (visibleHeight - trackHeight) / 2)}px`);
     };
     const observer = new ResizeObserver(resize);
     rows.forEach(row => observer.observe(row));

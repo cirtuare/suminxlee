@@ -152,7 +152,7 @@ canvas { display: block; }
 .portfolio-section { scroll-margin-top: 5rem; }
 .news-list { overflow-y: auto; max-height: 10rem; overscroll-behavior-y: contain; padding-right: 0.5rem; }
 .news-list::-webkit-scrollbar { width: 3px; }
-.news-list::-webkit-scrollbar-track { background: transparent; margin: 0.5rem 0; }
+.news-list::-webkit-scrollbar-track { background: transparent; margin: var(--news-scrollbar-inset, 0px) 0; }
 .news-list::-webkit-scrollbar-thumb { background: rgba(240, 80, 110, 0.25); }
 @supports not selector(::-webkit-scrollbar) {
   .news-list { scrollbar-width: thin; scrollbar-color: rgba(240, 80, 110, 0.25) transparent; }
