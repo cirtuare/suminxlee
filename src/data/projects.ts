@@ -7,7 +7,7 @@ export const PROJECTS: Project[] = [
     category: 'academic',
     subtitle: 'Agent-Based Campus Rest Simulation',
     href: '/projects/campusrest/',
-    period: '2026',
+    period: 'Fall 2026',
     role: 'Developer',
     venue: 'Civil Engineering Capstone',
     cg: 'cg4',

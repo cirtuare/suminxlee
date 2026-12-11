@@ -71,7 +71,7 @@ export default function Layout({ tab, setTab, children }: Props) {
         }}>
           <span>cirtuare(at)snu.ac.kr</span>
           <span style={{ marginLeft: 'auto', textAlign: 'right', whiteSpace: 'nowrap' }}>
-            Last updated: <time dateTime="2026-10">Oct 2026</time>
+            Last updated: <time dateTime="2026-12">Dec 2026</time>
           </span>
         </div>
       </footer>
